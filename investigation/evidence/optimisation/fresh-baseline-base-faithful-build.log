@@ -1,0 +1,10 @@
+{
+  "mode": "cold",
+  "seconds": 271.748,
+  "stages": {
+    "validate": 6.389,
+    "nift_build": 262.792,
+    "search_index": 2.566
+  }
+}
+FAITHFUL_BUILD 271.82 RSS 1019136

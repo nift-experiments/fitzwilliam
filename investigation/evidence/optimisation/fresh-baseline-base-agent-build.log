@@ -1,0 +1,10 @@
+{
+  "mode": "cold",
+  "seconds": 336.731,
+  "stages": {
+    "validate": 7.385,
+    "nift_build": 327.622,
+    "search_index": 1.703
+  }
+}
+AGENT_BUILD 336.98 RSS 910024

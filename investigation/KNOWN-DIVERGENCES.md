@@ -1,10 +1,12 @@
 # Known divergences and limitations
 
-- **Private services unavailable:** upstream Laravel depends on whitelisted Solr/Elastic, Axiell, Directus, Shopify and image services. These are not reproduced. Search is a client-side static index, not upstream relevance-ranked server search.
-- **Images:** no image binaries, thumbnails, IIIF tiles, remote viewers or remote images. Metadata and source links only.
-- **Dataset counts:** upstream README claims differ from actual pinned data (for example 261,725 objects vs actual 267,125; no `makers-json`). Actual counts are used and documented.
-- **Places/periods:** raw records exist (3,389 places; 1,582 periods) but are documented as scope notes, not published as individual pages in this scope.
-- **Laravel baseline:** bounded local Laravel 9.52.24 Blade adapter over local JSON, not the live upstream application; detail/home routes only; no private services or upstream search facets.
-- **Design:** faithful migration is museum-inspired and preserves record structure/fields, not a pixel clone of the live site; agent migration deliberately uses a leaner generic layout and compact contexts.
-- **Nift scale behaviour:** v4.16.0 incremental/no-op build at 684k tracked pages takes ~50 s due to full state scan; adding/removing a tracked page changed hierarchy and triggered a full rebuild in the faithful test. Reported as measured, not hidden.
-- **Upstream licence metadata conflicts:** collection-online LICENSE is GPL-3.0 while composer.json says MIT and README/CITATION mention AGPL-3.0; preserved notices and did not relicense.
+- **Private services unavailable:** upstream Laravel depends on whitelisted Solr/Elastic, Axiell, Directus, Shopify and image services; not reproduced. Laravel serving baseline is a bounded local Blade/PHP-FPM/Nginx adapter over local JSON.
+- **Images:** no image binaries, thumbnails, IIIF tiles, remote viewers or remote images; metadata/source links only.
+- **Dataset counts:** upstream README claims differ from actual pinned data; actual counts are used (267,125 objects; no makers-json).
+- **Places/periods:** raw records preserved; scope notes, not individual routes in this scope.
+- **Agent vs faithful:** agent uses compact keys/one template/array search; faithful uses rich contexts/7 templates. In this campaign agent still rendered slower/full-build 243.5 s vs 221.1 s and its steady no-op matched at ~7.4 s; differences are reported, not tuned away.
+- **Optional content:** migrations omit content placeholder files; Nift treats missing content as empty only when `"optional-content": true`. Existing content files, if later added, remain authoritative at build time; creation of a content file after a build is outside the optional-content contract.
+- **Cache thresholds:** large-project caches (page-info pack, directory snapshots, tracked registry cache, sidecar cache for few directories) activate at >=20k tracked pages; `NIFT_INFO_PACK_THRESHOLD` is a focused-test override. Small projects keep the exact v4.16 per-file paths. Corrupt/missing/mismatched caches fall back to authoritative info files; tracked/content edits are revalidated.
+- **Nift release status:** core changes are a verified candidate branch (focused tests + migration full verification); full v4.17 cross-platform/sanitizer/release certification was not run, so no v4.17 release was cut.
+- **Target gaps:** full build <150 s and complete pipeline <300 s missed; steady no-op <10 s met, stretch <5 s missed; incremental initial <15 s met, stretch <5 s missed. First post-idle no-op runs can take 9–12 s before cache warm-up.
+- **Licences:** upstream collection-online metadata conflicting (GPL-3.0/MIT/AGPL); notices preserved, no relicensing.

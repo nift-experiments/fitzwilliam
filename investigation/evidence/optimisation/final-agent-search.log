@@ -1,0 +1,13 @@
+{
+  "families": {
+    "objects": 267125,
+    "agents": 42308,
+    "exhibitions": 2663,
+    "publications": 9586,
+    "terminology": 128922
+  },
+  "records": 450604,
+  "bytes": 39344046,
+  "seconds": 1.576
+}
+SEARCH_AGENT 1.69 user=1.42 sys=0.20 RSS=210944

@@ -1,62 +1,60 @@
-# Fitzwilliam Museum collection — faithful Nift migration
+# Fitzwilliam Museum collection — faithful Nift migration (optimisation campaign)
 
 Independent, unofficial Nift Labs migration experiment. Not affiliated with or endorsed by the Fitzwilliam Museum. Public metadata only; no image binaries are redistributed and no remote images are requested.
 
-## Result
+This repository started as the correctness-certified v4.16 baseline (preserved in `investigation/evidence/baseline-v416/`) and now contains the performance-optimised implementation. The historical baseline used the published **Nift v4.16.0** executable; this version requires the **unreleased Nift v4.17 candidate** at branch `perf/fitzwilliam-v417`, commit `4efd560f` (build from source with `make -j`; no v4.17 release has been cut pending full certification). Nift changes are documented in `docs/performance/fitzwilliam-v417-candidate.md` in the Nift repository.
 
-- Dataset: `FitzwilliamMuseum/fitz-collection-raw-data` @ `067324b0bf1ae73b130a47ddfbd3a314b4ba7ccc` (CC0 metadata).
-- Canonical routes: **684,443** — 267,125 objects, 42,308 agents, 2,663 exhibitions, 9,586 publications, 128,922 terminology, 214,478 image-metadata, 19,346 IIIF-metadata, plus 10 index/search/API routes and 5 department routes.
-- Nift: published **v4.16.0**, SHA-256 `12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b`, unmodified.
-- Verification: all 684,443 routes checked; 13,696 deterministic raw-record spot checks; 0 route/raw/search/link errors; Playwright desktop + mobile: 22 page checks, 0 errors, 0 remote requests.
-- Faithful migration: seven distinct detail templates, rich sanitized contexts, explicit metadata sections, image placeholders, and object-shaped static search records. Preserves the upstream route families and public record fields in a museum-inspired accessible reading layout; it is not a pixel clone of the live website, which depends on private services and assets not in the public dataset.
+## Architecture
+
+- **Native Go preparation engine** (`scripts/prepare_go/main.go`, wrapped by `scripts/prepare.py`): parallel JSON extraction, compact contexts, route/tracked/search generation, and change-set incremental updates (`--changed PATH ...`). Go is required on first run; the binary is cached at `.build/prepare-go`.
+- **Nift v4.17 candidate** templates and static assets. Large-project caches are enabled automatically at >=20k tracked pages: packed page metadata, directory snapshots/listings, parallel simple tracked-registry parsing and registry cache, openat directory-fd cache, and `optional-content` mode.
+- **No empty content placeholders**: `.nift/config.json` sets `"optional-content": true`, and preparation omits the 684k empty content files; templates execute `@content` and render metadata from contexts.
+- **Incremental publication**: `scripts/incremental_build.py --changed <raw-file>` runs Go change-set preparation (context/search source/registry updates), Nift incremental build, incremental static search-index update, and targeted verification. Single edit, add-route and delete-route workflows are supported; additions/deletions update tracked/routes/index counts and remove deleted outputs/metadata.
+- **Verification**: full route/raw/search/link verifier, incremental targeted verifier, and Playwright desktop/mobile browser checks. Historical serving comparison (bounded Laravel adapter vs static Nginx) remains in `benchmark/`/`baseline/` documentation and prior evidence; serving output remains static.
+
+## Results (same Linode g6-dedicated-4, 4 dedicated vCPU / 8 GiB)
+
+| Operation | Fresh v4.16 baseline (same host) | Optimised | Historical published baseline |
+| --- | ---: | ---: | ---: |
+| Data preparation | 548.1 / 584.9 s | 104.7 / 104.2 s | 451.5 / 505.3 s |
+| Nift full build | 262.8 / 327.6 s | 221.1 / 243.5 s | 240.8 / 272.5 s |
+| Complete pipeline (prepare + Nift + search) | 819.8 / 921.6 s | 328.1 / 349.4 s | ~700 / ~786 s |
+| Warm no-op incremental | 67.4 / 66.2 s | 7.4 / 7.4 s steady (7.4–10.6 / 7.4–12.3 s range) | 53.4 s |
+| Nift single-record edit | — | 7.6 / 12.0 s build; 9.5 / 14.4 s complete pipeline | 55.9 / 57.0 s |
+| Add individual route (complete pipeline) | — | 12.8 / 11.2 s | ~300 s |
+| Delete individual route (complete pipeline) | — | 11.7 / 11.6 s | ~300 s |
+| Full verification | 63.8 / 55.3 s | 63.8 / 55.3 s (0 errors) | 0 errors |
+| Browser check | — | 22 page checks each; 0 errors; 0 remote requests | 0 errors |
+
+Values are faithful / agent. Full target assessment: preparation initial target (<120 s) met; full build initial (<150 s) and complete pipeline (<300 s) targets not met (remaining cost is per-page template parsing/rendering on four cores); steady warm no-op initial target (<10 s) met, stretch (<5 s) not met; single-record/add/delete complete-pipeline initial target (<15 s) met, stretch (<5 s) not met. See `investigation/optimisation-results.json` and `investigation/evidence/optimisation/` for raw logs and before/after details.
+
+Fresh same-host comparison also showed Arte 57.7 s vs Fitzwilliam 67.4 s warm no-op on v4.16.0 (no superlinear scaling; the old 3.5 s Chicago figure was not reproduced). The candidate fixes the hierarchy invalidation bug: templates using intrinsic `page.name` no longer depend on hierarchy structure, so adding/removing unrelated pages does not rebuild all pages.
 
 ## Reproduce
 
 ```sh
-python3 scripts/fetch_data.py --validate-only   # or omit --validate-only to clone pinned dataset (~4.6 GB)
-python3 scripts/prepare.py --force              # normalise raw JSON -> contexts/routes/search source
-python3 scripts/build.py --cold                 # validate -> Nift build --all -> static search index
-python3 scripts/verify.py --workers 8           # route/content/search checks
-python3 scripts/serve.py --port 8080            # clean-URL local server
+# Build the Nift v4.17 candidate from the Nift repository:
+# git checkout perf/fitzwilliam-v417 (4efd560f) && make -j
+# export NIFT_BIN=/path/to/nift
+export NIFT_BIN=/path/to/nift-v417-candidate
+python3 scripts/fetch_data.py --validate-only
+python3 scripts/prepare.py --force --workers 4
+python3 scripts/build.py --cold                  # Nift build --all + static search index
+python3 scripts/verify.py --workers 8
+python3 scripts/serve.py --port 8080
 python3 scripts/browser_check.py http://127.0.0.1:8080
+
+# Incremental from a changed raw dataset file (copy/disposable path):
+python3 scripts/incremental_build.py --changed /path/to/objects-json/object-10.json
 ```
 
-For direct Nift work: `NIFT_BIN=/path/to/nift python3 scripts/build.py --cold`; incremental `NIFT_BIN=... nift build`; Nift configuration is `.nift/config.json`.
+`scripts/build.py` still validates the pinned dataset (about 6 s) before build; the complete-pipeline timings above exclude that validation, matching the historical timing definition. Nift configuration is `.nift/config.json` (`build-threads: -4` = 16 workers on 4 vCPUs; `optional-content: true`).
 
-## Measured on Linode g6-dedicated-4 (4 dedicated vCPU, 8 GiB, us-east, Ubuntu 24.04.5)
+## Repository layout
 
-| Stage | Faithful | Agent |
-| --- | ---: | ---: |
-| Prepare (full, cold) | 451.5 s | 505.3 s |
-| Nift `build --all` (full) | 240.8 s | 272.5 s |
-| Static search index | 2.0 s | 1.5 s |
-| Full pipeline (prepare + validate + Nift + search) | ~700 s | ~786 s |
-| Peak RSS (prepare / Nift) | ~906 / ~995 MiB | ~895 / ~994 MiB |
-| Incremental edit 1 / 10 / 100 records | ~55.9 / 51.5 / 51.2 s | ~57.0 / 54.2 / 52.7 s |
-| Warm no-op `nift build` | ~53 s | ~53 s |
-| Delete output + metadata recovery | ~49.8 s | ~53.3 s |
-| Watch (`build --auto`) single edit | 97.1 s | 54.6 s |
-
-Incremental times are dominated by Nift v4.16.0's full-corpus state scan at 684k tracked pages, not page rendering. Adding/removing a tracked page changed hierarchy and marked all 684,443 pages for rebuild in the faithful test (348 s track build, 310 s repair rebuild); see `investigation/BENCHMARKS.md`. These are honest limitations of this scale/version.
-
-## Serving comparison
-
-Bounded local Laravel 9.52.24 adapter (Blade + PHP-FPM + Nginx, local JSON reads) versus Nift static output via Nginx; `wrk`, 6 s runs, mixed workload over 12 representative routes:
-
-| Target | Mixed c16 req/s | Object c16 req/s | Notes |
-| --- | ---: | ---: | --- |
-| Laravel ordinary (no page cache) | 369 | 376 | real Laravel/Blade, no-cache middleware |
-| Laravel full-page cache (warm) | 941 | 933 | cached HTML, Laravel still boots |
-| Nift faithful static | 50,224 | 53,107 | Nginx static |
-| Nift agent static | 51,522 | 53,121 | Nginx static |
-
-The upstream museum Laravel app requires whitelisted Solr/Elastic, Axiell, Directus, Shopify and image services; see `baseline/README.md`. This is a bounded serving comparison, not a claim about the museum's production deployment.
-
-## Layout
-
-- `scripts/` — fetch/validate, prepare, build, search index, verify, browser check, local server.
-- `templates/`, `public/assets/` — source templates and browser assets.
-- `baseline/` — bounded Laravel adapter, Nginx/PHP-FPM setup, benchmark scripts.
-- `benchmarks/` — host core/update/scaling/serving benchmark harnesses.
-- `investigation/` — STATUS, BASELINE, PARITY-CONTRACT, KNOWN-DIVERGENCES, BENCHMARKS, ROUTES and `evidence/` JSON/logs.
-- `licenses/`, `ATTRIBUTION.md`, `NOTICE` — upstream notices and dataset rights.
+- `scripts/` — Go preparation engine, wrappers, build, incremental publication, search index, full/incremental verification, browser check, server.
+- `templates/`, `public/assets/` — Nift source templates and static assets.
+- `baseline/` — bounded Laravel 9.52.24 adapter and serving notes (private upstream services unavailable).
+- `benchmarks/` — historical host benchmark harnesses (serving, scaling, update, etc.).
+- `investigation/` — STATUS, BASELINE, PARITY-CONTRACT, KNOWN-DIVERGENCES, BENCHMARKS, ROUTES, `optimisation-results.json`, `evidence/optimisation/`, `evidence/baseline-v416/`, screenshots.
+- `licenses/`, `ATTRIBUTION.md`, `NOTICE` — upstream notices and CC0 metadata attribution.

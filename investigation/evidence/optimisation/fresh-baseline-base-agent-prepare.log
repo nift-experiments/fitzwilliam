@@ -1,0 +1,16 @@
+{
+  "seconds": 584.127,
+  "routes": 684443,
+  "families": {
+    "objects": 267125,
+    "agents": 42308,
+    "exhibitions": 2663,
+    "publications": 9586,
+    "terminology": 128922,
+    "images": 214478,
+    "iiif": 19346
+  },
+  "content_files": 684443,
+  "search_source_bytes": 40413651
+}
+AGENT_PREPARE 584.85 RSS 919720

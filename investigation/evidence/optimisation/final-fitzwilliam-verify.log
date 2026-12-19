@@ -1,0 +1,18 @@
+{
+  "checked_routes": 684443,
+  "route_error_count": 0,
+  "raw_checked": 13696,
+  "raw_error_count": 0,
+  "search_counts": {
+    "objects": 267125,
+    "agents": 42308,
+    "exhibitions": 2663,
+    "publications": 9586,
+    "terminology": 128922
+  },
+  "search_errors": [],
+  "seconds": 63.082,
+  "ok": true
+}
+links: {"pages_checked": 200, "links_checked": 2800, "error_count": 0}
+fitzwilliam_FULL_VERIFY 63.78 user=112.55 sys=72.03 RSS=831004

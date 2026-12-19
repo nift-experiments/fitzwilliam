@@ -1,21 +1,12 @@
-# Handover — Fitzwilliam faithful migration
+# Handover — Fitzwilliam faithful migration (optimisation campaign)
 
 ## Current state
-Completed full-corpus migration, verification, browser checks, serving baseline comparison, incremental/recovery/watch/scaling benchmarks, evidence capture, and Lab report publication. Host `114205318` is deleted after publication verification; see campaign final report for cost.
+Optimised implementation, full-corpus verification and browser checks complete. Local repos updated; Lab report updated with before/after results; host `114227797` teardown after evidence/publication verification. Historical baseline preserved under `investigation/evidence/baseline-v416/`; new evidence under `investigation/evidence/optimisation/`; summary `investigation/optimisation-results.json`.
 
-## Run it
-```sh
-python3 scripts/fetch_data.py --validate-only
-python3 scripts/build.py --cold
-python3 scripts/verify.py --workers 8
-python3 scripts/serve.py --port 8080
-```
-Set `NIFT_BIN` to the published v4.16.0 binary. Raw dataset is expected at `.data/raw-data` (or `FITZ_DATA_DIR`); symlink `/root/upstream/raw-data` on the campaign host.
-
-## Key facts
-- 684,443 canonical routes; actual counts in `investigation/ROUTES.md`; README count discrepancies documented.
-- Evidence in `investigation/evidence/`; benchmark narrative in `investigation/BENCHMARKS.md`.
-- Laravel baseline is bounded (`baseline/README.md`); upstream private services unavailable.
-- Nift incremental/no-op at 684k routes ~53 s due to state scan; add/delete hierarchy rebuild observed (see benchmarks). Do not claim instant incremental updates at this scale.
-- No image binaries/remote images; preserve upstream notices and CC0 metadata attribution.
-- Host is ephemeral; all evidence is committed locally/pushed to GitHub and linked from the Lab report.
+## Requirements / notes
+- Implementation requires Nift v4.17 candidate (branch `perf/fitzwilliam-v417`, commit `4efd560f`, unreleased; build from source). Do not claim v4.17 release: full cross-platform/sanitizer certification was not performed.
+- Preparation is native Go; Go toolchain needed on first run. `scripts/prepare.py` builds `.build/prepare-go` automatically.
+- Complete incremental publication: `python3 scripts/incremental_build.py --changed <raw-path>`; full build: `python3 scripts/build.py --cold`.
+- No content placeholder files; `optional-content: true` in `.nift/config.json`. Contexts are metadata-only; no images/remote requests.
+- Full render target <150 s and pipeline <300 s not met; steady no-op ~7.4 s (initial target met, stretch not). See `BENCHMARKS.md` for exact values and caveats.
+- Evidence and Nift patch branch are in local repos; host is ephemeral and will be deleted at campaign close.

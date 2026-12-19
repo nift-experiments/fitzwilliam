@@ -1,0 +1,49 @@
+{
+  "changed": [
+    "/tmp/benchraw/objects-json/object-999999999.json"
+  ],
+  "seconds": 11.226,
+  "stages": {
+    "prepare": 1.578,
+    "nift_build": 8.333,
+    "search_index": 0.998,
+    "verify_incremental": 0.259
+  },
+  "details": {
+    "prepare": {
+      "command": [
+        "/usr/bin/python3",
+        "/root/repos/fitzwilliam-agent/scripts/prepare.py",
+        "--changed",
+        "/tmp/benchraw/objects-json/object-999999999.json"
+      ],
+      "seconds": 1.578,
+      "stdout_tail": "{\"incremental\":true,\"changed\":1,\"seconds\":1.520,\"engine\":\"go\"}\n",
+      "stderr_tail": ""
+    },
+    "nift_build": {
+      "command": [
+        "/tmp/nift-final",
+        "build"
+      ],
+      "seconds": 8.333,
+      "stdout_tail": "rebuild causes:\n  \u21b3 dependency changed: generated/data/routes/api.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/agent/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/departments.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/departments/1.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/departments/2.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/departments/3.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/departments/4.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/departments/5.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/exhibition/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/periods/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/places/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/publication/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/terminology/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/index.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/search.json \u2192 1 file\n  \u21b3 page build metadata is missing \u2192 1 file\naffected files: index, search, api, id/agent/index, id/exhibition/index  +11 more\n\ud83d\udce6 16 files rebuilt successfully\ntime taken: 8.315088 seconds\n",
+      "stderr_tail": ""
+    },
+    "search_index": {
+      "seconds": 0.998,
+      "mode": "incremental-static-index"
+    },
+    "verify_incremental": {
+      "command": [
+        "/usr/bin/python3",
+        "/root/repos/fitzwilliam-agent/scripts/verify_incremental.py",
+        "--changed",
+        "/tmp/benchraw/objects-json/object-999999999.json"
+      ],
+      "seconds": 0.259,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checked\": 1,\n  \"errors\": []\n}\n",
+      "stderr_tail": ""
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "base": "http://127.0.0.1:8082",
+  "checked": [
+    {
+      "route": "/",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Fitzwilliam Museum collection explorer | Fitzwilliam Explorer",
+      "h1": "Explore the collection, published as static pages.",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/search",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Search the collection | Fitzwilliam Explorer",
+      "h1": "Search the collection",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/search",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/api",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Data and attribution notes | Fitzwilliam Explorer",
+      "h1": "Data & attribution notes",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/api",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/id/object/10",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Study of man in profile, to the left | Fitzwilliam Explorer",
+      "h1": "Study of man in profile, to the left",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/object/10",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/id/agent/agent-100014",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Nucci, Avanzino | Fitzwilliam Explorer",
+      "h1": "Nucci, Avanzino",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/agent/agent-100014",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/id/exhibition/",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Exhibitions | Fitzwilliam Explorer",
+      "h1": "Exhibitions",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/exhibition/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/id/publication/",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Publications | Fitzwilliam Explorer",
+      "h1": "Publications",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/publication/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/id/terminology/",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Terminology | Fitzwilliam Explorer",
+      "h1": "Terminology",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/terminology/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/id/departments",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Departments | Fitzwilliam Explorer",
+      "h1": "Departments",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/departments",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/id/places/",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Places | Fitzwilliam Explorer",
+      "h1": "Places",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/places/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/id/periods/",
+      "label": "desktop",
+      "viewport": true,
+      "status": 200,
+      "title": "Periods | Fitzwilliam Explorer",
+      "h1": "Periods",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/periods/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Fitzwilliam Museum collection explorer | Fitzwilliam Explorer",
+      "h1": "Explore the collection, published as static pages.",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/search",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Search the collection | Fitzwilliam Explorer",
+      "h1": "Search the collection",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/search",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/api",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Data and attribution notes | Fitzwilliam Explorer",
+      "h1": "Data & attribution notes",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/api",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/id/object/10",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Study of man in profile, to the left | Fitzwilliam Explorer",
+      "h1": "Study of man in profile, to the left",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/object/10",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/id/agent/agent-100014",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Nucci, Avanzino | Fitzwilliam Explorer",
+      "h1": "Nucci, Avanzino",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/agent/agent-100014",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/id/exhibition/",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Exhibitions | Fitzwilliam Explorer",
+      "h1": "Exhibitions",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/exhibition/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/id/publication/",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Publications | Fitzwilliam Explorer",
+      "h1": "Publications",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/publication/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/id/terminology/",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Terminology | Fitzwilliam Explorer",
+      "h1": "Terminology",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/terminology/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/id/departments",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Departments | Fitzwilliam Explorer",
+      "h1": "Departments",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/departments",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/id/places/",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Places | Fitzwilliam Explorer",
+      "h1": "Places",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/places/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/id/periods/",
+      "label": "mobile",
+      "viewport": true,
+      "status": 200,
+      "title": "Periods | Fitzwilliam Explorer",
+      "h1": "Periods",
+      "lang": "en",
+      "canonical": "http://127.0.0.1:8082/id/periods/",
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "console_errors": [],
+  "page_errors": [],
+  "request_failures": [],
+  "remote_requests": [],
+  "screenshots": [
+    "search-desktop.png",
+    "object-desktop.png",
+    "search-mobile.png",
+    "object-mobile.png"
+  ],
+  "search": {
+    "desktop": {
+      "status": "2,257 results for \u201cstudy\u201d \u00b7 showing 1\u201325",
+      "count": 25,
+      "first": "Study of man in profile, to the left"
+    },
+    "mobile": {
+      "status": "2,257 results for \u201cstudy\u201d \u00b7 showing 1\u201325",
+      "count": 25,
+      "first": "Study of man in profile, to the left"
+    }
+  },
+  "listing": {
+    "desktop": {
+      "status": "42,308 agents \u00b7 showing 1\u201325",
+      "count": 25,
+      "hasNext": true,
+      "afterNext": "42,308 agents \u00b7 showing 26\u201350"
+    },
+    "mobile": {
+      "status": "42,308 agents \u00b7 showing 1\u201325",
+      "count": 25,
+      "hasNext": true,
+      "afterNext": "42,308 agents \u00b7 showing 26\u201350"
+    }
+  },
+  "ok": true
+}

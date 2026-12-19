@@ -1,0 +1,12 @@
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/index.html dfd=390 base=index.html errno=2
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/id/terminology/index.html dfd=-1 base= errno=2
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/id/departments/5.html dfd=-1 base= errno=2
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/id/periods/index.html dfd=-1 base= errno=2
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/id/departments/4.html dfd=-1 base= errno=2
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/id/departments.html dfd=-1 base= errno=2
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/id/departments/1.html dfd=-1 base= errno=2
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/id/departments/3.html dfd=-1 base= errno=2
+DEBUG_RF openfail path=/root/repos/fitzwilliam/content/id/departments/2.html dfd=-1 base= errno=2
+📦 684443 files built successfully
+time taken: 221.072326 seconds
+NEW_NIFT_FULL_FAITHFUL 221.10 user=581.31 sys=211.83 RSS=699876

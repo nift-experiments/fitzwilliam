@@ -1,0 +1,215 @@
+{
+  "campaign": "fitzwilliam-performance-optimisation",
+  "date": "2026-12-19",
+  "nift_baseline_version": "v4.16.0",
+  "nift_candidate": {
+    "branch": "perf/fitzwilliam-v417",
+    "commit": "4efd560f",
+    "released": false,
+    "note": "Focused contracts pass; full v4.17 cross-platform/sanitizer/release certification not completed. Migration configs require this candidate binary."
+  },
+  "published_baseline_prior_campaign": {
+    "prepare_s": {
+      "faithful": 451.5,
+      "agent": 505.3
+    },
+    "nift_full_s": {
+      "faithful": 240.8,
+      "agent": 272.5
+    },
+    "complete_pipeline_s": {
+      "faithful": 700,
+      "agent": 786
+    },
+    "nift_single_incremental_s": {
+      "faithful": 55.9,
+      "agent": 57.0
+    },
+    "watch_s": {
+      "faithful": 97.1,
+      "agent": 54.6
+    }
+  },
+  "fresh_same_host_v416_baseline": {
+    "host": "g6-dedicated-4 4 dedicated vCPU / 8 GiB (Linode 114227797)",
+    "prepare_s": {
+      "faithful": 548.06,
+      "agent": 584.85
+    },
+    "prepare_report_s": {
+      "faithful": 547.446,
+      "agent": 584.127
+    },
+    "nift_full_s": {
+      "faithful": 262.792,
+      "agent": 327.622
+    },
+    "search_index_s": {
+      "faithful": 2.566,
+      "agent": 1.703
+    },
+    "build_py_total_s": {
+      "faithful": 271.748,
+      "agent": 336.731
+    },
+    "complete_pipeline_s": {
+      "faithful": 819.81,
+      "agent": 921.58
+    },
+    "warm_noop_s": {
+      "artic_range": [
+        57.68,
+        59.11
+      ],
+      "faithful_range": [
+        67.42,
+        69.88
+      ],
+      "agent_range": [
+        66.17,
+        72.43
+      ]
+    },
+    "noop_note": "Artic 166,512 and Fitzwilliam 684,443 measured on same host with exact v4.16.0 binary; no superlinear scaling observed (roughly 58 s vs 67 s). Old 3.5 s Artic figure was not reproduced."
+  },
+  "optimised": {
+    "engine": "native Go dataset preparation (scripts/prepare_go) + Nift v4.17 candidate",
+    "prepare_wall_s": {
+      "faithful": 104.67,
+      "agent": 104.18
+    },
+    "prepare_internal_s": {
+      "faithful": 98.864,
+      "agent": 103.38
+    },
+    "prepare_peak_rss_mb": {
+      "faithful": 508.0,
+      "agent": 455.0
+    },
+    "nift_full_s": {
+      "faithful": 221.072,
+      "agent": 243.525
+    },
+    "search_index_s": {
+      "faithful": 2.321,
+      "agent": 1.688
+    },
+    "complete_pipeline_excl_validation_s": {
+      "faithful": 328.06,
+      "agent": 349.39
+    },
+    "warm_noop_s": {
+      "faithful_range": [
+        7.4,
+        10.55
+      ],
+      "agent_range": [
+        7.44,
+        12.32
+      ],
+      "steady": {
+        "faithful": 7.4,
+        "agent": 7.44
+      }
+    },
+    "status_s": {
+      "faithful": 7.16,
+      "agent": 15.6
+    },
+    "nift_pack_mib": {
+      "faithful": 714,
+      "agent": 712
+    },
+    "tracked_cache_mib": {
+      "faithful": 48,
+      "agent": 47
+    },
+    "output_sizes": {
+      "faithful": "3.8 GB public / 2.8 GB generated",
+      "agent": "2.7 GB public / 2.8 GB generated"
+    },
+    "search_data_bytes": {
+      "faithful": 62254529,
+      "agent": 39344046
+    },
+    "full_verify_s": {
+      "faithful": 63.78,
+      "agent": 55.32
+    },
+    "browser_check": {
+      "faithful": "22 page checks, 0 errors, 0 remote requests",
+      "agent": "22 page checks, 0 errors, 0 remote requests"
+    }
+  },
+  "incremental_complete_pipeline": {
+    "method": "Changed raw record copy -> Go change-set prep -> Nift incremental build -> incremental static search index update -> targeted verification; synthetic add/delete route removed afterwards",
+    "faithful": {
+      "edit": {
+        "total_s": 9.458,
+        "prepare_s": 0.255,
+        "nift_build_s": 7.616,
+        "search_index_s": 1.261,
+        "verify_s": 0.254
+      },
+      "add_route": {
+        "total_s": 12.788,
+        "prepare_s": 1.825,
+        "nift_build_s": 9.181,
+        "search_index_s": 1.402,
+        "verify_s": 0.303
+      },
+      "delete_route": {
+        "total_s": 11.701,
+        "prepare_s": 1.7,
+        "nift_build_s": 8.264,
+        "search_index_s": 1.315,
+        "verify_s": 0.341
+      }
+    },
+    "agent": {
+      "edit": {
+        "total_s": 14.392,
+        "prepare_s": 1.105,
+        "nift_build_s": 12.021,
+        "search_index_s": 0.913,
+        "verify_s": 0.297
+      },
+      "add_route": {
+        "total_s": 11.226,
+        "prepare_s": 1.578,
+        "nift_build_s": 8.333,
+        "search_index_s": 0.998,
+        "verify_s": 0.259
+      },
+      "delete_route": {
+        "total_s": 11.627,
+        "prepare_s": 1.684,
+        "nift_build_s": 8.729,
+        "search_index_s": 0.879,
+        "verify_s": 0.277
+      }
+    }
+  },
+  "ambition_assessment": {
+    "prepare_initial_lt120": "met",
+    "prepare_stretch_lt60": "not met",
+    "nift_full_initial_lt150": "not met (faithful 221.1 s, agent 243.5 s)",
+    "complete_pipeline_initial_lt300": "not met (328/349 s excluding validation)",
+    "noop_initial_lt10": "met on steady warm runs (~7.4 s); first post-idle runs 9-12 s",
+    "noop_stretch_lt5": "not met",
+    "single_record_incremental_initial_lt15": "met (Nift build 7.6/12.0 s; complete pipeline 9.5/14.4 s)",
+    "single_record_incremental_stretch_lt5": "not met",
+    "route_add_delete_initial_lt15": "complete pipeline 11.2-12.8 s; Nift build 8.3-9.2 s",
+    "route_add_delete_stretch_lt5": "not met"
+  },
+  "historical_evidence": "baseline-v416/ contains original published campaign evidence; optimisation/ contains this campaign's raw logs and reports.",
+  "key_findings": [
+    "Per-page metadata reads and flat-directory path lookups dominated incremental scans; packed metadata + directory snapshots + tracked cache reduced warm no-op at 684k routes from ~67 s to ~7.4 s on the same host.",
+    "Intrinsic `page.name` was incorrectly treated as a hierarchy dependency, making every page a hierarchy consumer and invalidating the whole site on add/remove; fixed in Nift core with regression coverage.",
+    "Go native preparation reduced full preparation by ~80% (548->105 s faithful, 585->104 s agent); parallel Python alone gave ~156 s faithful on the same host, so Go was retained.",
+    "Optional content removes 684k empty placeholder files and per-page content stats; migrations use metadata-only templates without content placeholders.",
+    "Full rendering remains CPU-bound in template parsing/rendering at ~4 cores; 16 worker threads improved full build but did not reach <150 s.",
+    "Artic fresh v4.16 baseline on same host was ~58 s warm no-op vs Fitzwilliam ~67 s; the earlier 3.5 s Chicago figure was not reproduced and appears host/cache-dependent.",
+    "Nift candidate changes are focused-contract verified only; full release certification was not performed, so no v4.17 release was cut."
+  ]
+}

@@ -1,59 +1,45 @@
-# Benchmarks and evidence
+# Benchmarks — baseline and optimisation campaign
 
-All measurements on Linode **g6-dedicated-4** (4 dedicated vCPU / 8 GiB, us-east, Ubuntu 24.04.5), Nift **v4.16.0** published binary unmodified. Raw JSON in `evidence/`.
+All same-host measurements on Linode **g6-dedicated-4** (4 dedicated vCPU / 8 GiB, us-east, Ubuntu 24.04.5). Historical published evidence is in `evidence/baseline-v416/`; this campaign's raw logs/JSON are in `evidence/optimisation/`; machine-readable summary is `../optimisation-results.json`.
 
-## Full pipeline
+## Before / after
 
-| Stage | Faithful | Agent |
-| --- | ---: | ---: |
-| Dataset validation (counts/licence) | 6.0 s | 6.3 s |
-| Prepare `--force` | 451.5 s (906 MiB RSS) | 505.3 s (895 MiB RSS) |
-| Nift `build --all` | 240.8 s (995 MiB RSS) | 272.5 s (994 MiB RSS) |
-| Search index | 2.0 s | 1.5 s |
-| Full pipeline total | ~700 s | ~786 s |
-| Published output size | 3.8 GB (2.8 GB generated contexts) | 2.7 GB (2.8 GB contexts) |
-| Static search data | 60 MB (objects 41 MB) | 39 MB (objects 27 MB) |
+| Operation | Fresh v4.16 baseline faithful / agent | Optimised faithful / agent | Published prior baseline faithful / agent |
+| --- | ---: | ---: | ---: |
+| Prepare full | 548.06 / 584.85 s | 104.67 / 104.18 s (Go internal 98.9 / 103.4 s) | 451.5 / 505.3 s |
+| Nift `build --all` | 262.79 / 327.62 s | 221.07 / 243.53 s | 240.8 / 272.5 s |
+| Static search index | 2.57 / 1.70 s | 2.32 / 1.69 s | 2.0 / 1.5 s |
+| Complete pipeline (prepare+Nift+search) | 819.81 / 921.58 s | **328.06 / 349.39 s** | ~700 / ~786 s |
+| Warm no-op incremental | 67.42 / 66.17 s | **7.40 / 7.44 s steady** (ranges 7.40–10.55 / 7.44–12.32 s) | 53.4 s |
+| Nift single-record edit | — | 7.62 / 12.02 s (complete 9.46 / 14.39 s) | 55.9 / 57.0 s |
+| Nift add route / complete | — | 9.18 / 8.33 s Nift; 12.79 / 11.23 s complete | ~300+ s |
+| Nift delete route / complete | — | 8.26 / 8.73 s Nift; 11.70 / 11.63 s complete | ~300+ s |
+| Full verification | — | 63.78 / 55.32 s; 0 errors | 0 errors |
+| Browser check | — | 22 checks each; 0 errors; 0 remote requests | 0 errors |
 
-Compact agent contexts did not make preprocessing or Nift rendering faster at full scale; template/context-shape and filesystem overhead dominate, and prepare performs extra formatting. This is a real result, not a tuned comparison.
+- Fresh baseline complete pipeline includes dataset validation (~6–7 s); optimised pipeline numbers exclude validation to compare stage totals; adding validation adds ~6 s.
+- Nift full build used `build-threads: -4` (16 workers on 4 vCPUs) in both migrations.
+- Prep peak RSS: ~508 MiB faithful / ~455 MiB agent. Nift full peak RSS: ~684 / ~684 MiB. Warm no-op RSS ~1.21 GiB (pack mmap + workers).
+- Outputs: faithful 3.8 GB public / 2.8 GB generated; agent 2.7 GB public / 2.8 GB generated. Static search data 62.3 / 39.3 MB.
+- Warm no-op stabilises after an initial page-cache warm-up; post-idle first runs were 9–12 s, steady runs ~7.4 s. Host cache state caused variance; raw logs are retained.
 
-## Scaling (prepared subsets; `--limit-per-family`)
+## Scaling and storage
 
-| Limit per family | Routes | Faithful prepare / Nift / search | Agent prepare / Nift / search |
-| ---: | ---: | --- | --- |
-| 1,000 | 7,012 | 15.5 / 2.6 / 0.06 s | 13.9 / 2.9 / 0.05 s |
-| 10,000 | 62,264 | 50.8 / 24.8 / 0.21 s | 48.5 / 25.9 / 0.16 s |
-| 50,000 | 223,918 | 162.1 / 98.2 / 0.70 s | 159.6 / 105.2 / 0.51 s |
-| Full | 684,443 | 451.5 / 240.8 / 2.0 s | 505.3 / 272.5 / 1.5 s |
+- Prepared subset scaling from baseline campaign remains in `evidence/baseline-v416/`; full-corpus timing above is the primary 684k route measurement. The 99–105 s preparation and 221–244 s Nift render scale roughly linearly with prepared pages/routes, while no-op startup overhead is now bounded by one mmap'd metadata pack + directory snapshots rather than per-page metadata reads.
+- New derived cache footprint per migration: `page-info.pack` 714/712 MiB, `tracked-cache.bin` 48/47 MiB, directory snapshot ~488 bytes, sidecar cache 465 bytes; `.nift/public` holds authoritative `.info.json` files plus these derived caches. All caches are created atomically/ignored safely if corrupt.
 
-## Incremental, recovery, development
+## Ambition assessment
 
-| Case | Faithful | Agent |
-| --- | ---: | ---: |
-| Edit 1 record + `nift build` | 55.9 s | 57.0 s |
-| Edit 10 records | 51.5 s | 54.2 s |
-| Edit 100 records | 51.2 s | 52.7 s |
-| Restore build after each test | 50.3–54.6 s | 52.5–56.5 s |
-| Warm no-op `nift build` | ~53 s | 53.4 s |
-| Recovery: delete output + `.info.json`, `nift build` | 49.8 s | 53.3 s |
-| Search index rebuild | 2.0 s | 1.5 s |
-| Watch `build --auto` single-edit latency | 97.1 s | 54.6 s |
+- Preparation initial <120 s: **met** (stretch <60 s not met).
+- Nift full build initial <150 s: **not met** (221/244 s); complete pipeline initial <300 s: **not met** (328/349 s). Remaining dominant cost is per-page template parsing/rendering on four cores; Go prep removed the previous preparation bottleneck.
+- Warm no-op initial <10 s: **met on steady runs** (~7.4 s); stretch <5 s not met.
+- Single-record / add / delete complete pipeline initial <15 s: **met** (9.5–14.4 s); stretch <5 s not met.
+- No superlinear incremental scaling observed on the same host: Artic 166,512 pages = 57.7 s and Fitzwilliam 684,443 = 67.4 s with v4.16.0.
 
-**Add/delete finding (faithful full test):** adding a tracked page changed hierarchy and marked all 684,443 pages for rebuild; the track build took 348.1 s (probe failed because its context omitted a template field, so 684,443 of 684,444 built), and `nift rm` removed the probe but left all pages marked stale. A subsequent `nift build --all` rebuilt 684,443 pages in 310.4 s. Agent uses the same Nift version/config; this is a Nift hierarchy/state behaviour, not a template bug. Incremental edits are dominated by the ~53 s full-state scan at this corpus size; page rendering for 1–100 edits is a small fraction.
+## Method notes
 
-## Serving (bounded Laravel vs Nift static, wrk 6 s, 12-route mixed workload)
-
-| Target | Mixed c16 req/s | Object c1 / c4 / c16 req/s |
-| --- | ---: | --- |
-| Laravel ordinary | 369 | 163 / 388 / 376 |
-| Laravel full-page cache (warm) | 941 | 380 / 905 / 933 |
-| Nift faithful static | 50,224 | 16,484 / 37,331 / 53,107 |
-| Nift agent static | 51,522 | 17,053 / 38,911 / 53,121 |
-
-Nginx served static files with `try_files`; Laravel ran through PHP-FPM 8.1 with real Blade rendering and local JSON reads. Full-page cache served warm HTML through Laravel (cache hit verified). Approximate mixed-workload ratio: Nift static is ~136× Laravel ordinary and ~53× Laravel full-page cache in this bounded setup. See `evidence/serving-bench.json` for all headers/status checks and raw wrk output.
-
-## Reproduction
-
-- Full pipeline: `python3 scripts/build.py --cold`
-- Incremental/update/recovery: `python3 benchmarks/host_update_bench.py --name ... --out ...`
-- Scaling: `python3 benchmarks/scaling_bench.py --sizes 1000 10000 50000`
-- Serving: `python3 benchmarks/serving_bench.py` (requires Nginx configs and bounded Laravel app; see `baseline/README.md`).
+- Baseline v4.16: published unmodified binary `/opt/campaign/tools/nift` from `release-v4.16.0`, SHA-256 `12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b`; fresh same-host run before optimisations.
+- Candidate: Nift branch `perf/fitzwilliam-v417` commit `4efd560f` (unreleased; full v4.17 certification pending). Does not include the further Nift changes after commit? No—commit is the tested candidate; raw host binary built from that source.
+- Incremental complete pipeline: changed raw record copy -> Go change-set normalization (contexts, search source, tracked/routes/index updates) -> Nift incremental build -> incremental static search-index update -> targeted verification; synthetic add/delete probe was removed after the test.
+- Laravel serving baseline from the initial campaign remains bounded (local Blade/PHP-FPM/Nginx adapter; upstream private services unavailable); static serving has not been altered by this optimisation campaign.
+- Historical published README count discrepancy remains: actual pinned counts are recorded in `ROUTES.md`; 267,125 objects, no makers-json.

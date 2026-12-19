@@ -5,8 +5,9 @@
     "output-dir": "public/",
     "output-ext": ".html",
     "default-template": "templates/template.html",
-    "build-threads": -1,
+    "build-threads": -4,
     "incremental-mode": "modified",
-    "minify-exts": []
+    "minify-exts": [],
+    "optional-content": true
   }
 }

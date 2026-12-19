@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "pages": 22,
+  "errors": [],
+  "console_errors": [],
+  "remote_requests": [],
+  "search": {
+    "desktop": {
+      "status": "79,002 results for \u201cPaintings, Drawings and Prints\u201d \u00b7 showing 1\u201325",
+      "count": 25,
+      "first": "Study of man in profile, to the left"
+    },
+    "mobile": {
+      "status": "79,002 results for \u201cPaintings, Drawings and Prints\u201d \u00b7 showing 1\u201325",
+      "count": 25,
+      "first": "Study of man in profile, to the left"
+    }
+  },
+  "listing": {
+    "desktop": {
+      "status": "42,308 agents \u00b7 showing 1\u201325",
+      "count": 25,
+      "hasNext": true,
+      "afterNext": "42,308 agents \u00b7 showing 26\u201350"
+    },
+    "mobile": {
+      "status": "42,308 agents \u00b7 showing 1\u201325",
+      "count": 25,
+      "hasNext": true,
+      "afterNext": "42,308 agents \u00b7 showing 26\u201350"
+    }
+  }
+}

@@ -54,7 +54,7 @@ def raw_marker(family,rid):
     for k in ('summary_title','title','name'):
         t=first_title(d.get(k))
         if t:
-            t=re.sub(r'\s+',' ',html.unescape(RAW_TAG_RE.sub(' ',t))).strip()
+            t=re.sub(r'[ \t\r\n]+',' ',html.unescape(RAW_TAG_RE.sub(' ',t))).strip()
             return t[:80]
     return None
 def raw_check(args):

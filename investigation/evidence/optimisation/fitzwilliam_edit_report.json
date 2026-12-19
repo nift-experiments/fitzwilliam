@@ -1,0 +1,49 @@
+{
+  "changed": [
+    "/tmp/benchraw/objects-json/object-10.json"
+  ],
+  "seconds": 9.458,
+  "stages": {
+    "prepare": 0.255,
+    "nift_build": 7.616,
+    "search_index": 1.261,
+    "verify_incremental": 0.254
+  },
+  "details": {
+    "prepare": {
+      "command": [
+        "/usr/bin/python3",
+        "/root/repos/fitzwilliam/scripts/prepare.py",
+        "--changed",
+        "/tmp/benchraw/objects-json/object-10.json"
+      ],
+      "seconds": 0.255,
+      "stdout_tail": "{\"incremental\":true,\"changed\":1,\"seconds\":0.219,\"engine\":\"go\"}\n",
+      "stderr_tail": ""
+    },
+    "nift_build": {
+      "command": [
+        "/tmp/nift-final",
+        "build"
+      ],
+      "seconds": 7.616,
+      "stdout_tail": "built id/object/10\n    \u21b3 dependency changed: generated/data/routes/id/object/10.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 7.590797 seconds\n",
+      "stderr_tail": ""
+    },
+    "search_index": {
+      "seconds": 1.261,
+      "mode": "incremental-static-index"
+    },
+    "verify_incremental": {
+      "command": [
+        "/usr/bin/python3",
+        "/root/repos/fitzwilliam/scripts/verify_incremental.py",
+        "--changed",
+        "/tmp/benchraw/objects-json/object-10.json"
+      ],
+      "seconds": 0.254,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"checked\": 1,\n  \"errors\": []\n}\n",
+      "stderr_tail": ""
+    }
+  }
+}
