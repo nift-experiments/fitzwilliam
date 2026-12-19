@@ -1,0 +1,24 @@
+{
+  "dataset_commit": "067324b0bf1ae73b130a47ddfbd3a314b4ba7ccc",
+  "families": {
+    "objects": 267125,
+    "agents": 42308,
+    "exhibitions": 2663,
+    "publications": 9586,
+    "terminology": 128922,
+    "images": 214478,
+    "iiif": 19346
+  },
+  "canonical_routes": 684443,
+  "page_families": 8,
+  "departments": [
+    "Antiquities",
+    "Applied Arts",
+    "Coins and Medals",
+    "Manuscripts and Printed Books",
+    "Paintings, Drawings and Prints"
+  ],
+  "index_routes": 15,
+  "source": "FitzwilliamMuseum/fitz-collection-raw-data CC0 metadata",
+  "generated_at": "2026-12-19T13:01:21Z"
+}

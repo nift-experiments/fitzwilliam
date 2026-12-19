@@ -1,0 +1,14 @@
+{
+  "fitzwilliam": {
+    "watch_latency_s": 97.13,
+    "propagated": true,
+    "restore_build_s": 51.975,
+    "restored": true
+  },
+  "fitzwilliam-agent": {
+    "watch_latency_s": 54.557,
+    "propagated": true,
+    "restore_build_s": 55.087,
+    "restored": true
+  }
+}

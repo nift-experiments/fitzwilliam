@@ -1,0 +1,43 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-object">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/search">Objects</a><span aria-hidden="true">/</span><span aria-current="page">$[html_escape(d.accession_number)]</span></nav>
+  <article class="record">
+    <header class="record-header">
+      <p class="eyebrow">Object record · priref $[html_escape(d.id)]</p>
+      <h1>$[html_escape(d.title)]</h1>
+      @if(d.maker_display){<p class="lede">$[html_escape(d.maker_display)]</p>}
+      @if(d.date){<p class="meta-line">$[html_escape(d.date)]</p>}
+    </header>
+    <div class="record-grid">
+      <section class="panel" aria-labelledby="about-heading">
+        <h2 id="about-heading">About this object</h2>
+        @if(d.description.size() > 0){@for(para : d.description){<p>$[html_escape(para)]</p>}} else {<p class="muted">No public description is present in this dataset record.</p>}
+        @if(d.notes.size() > 0){<h3>Notes</h3><ul>@for(note : d.notes){<li>$[html_escape(note)]</li>}</ul>}
+        <div class="image-placeholder" role="note"><strong>Image not reproduced</strong><p>This experiment serves metadata only. It does not redistribute image binaries or request images from the museum's image service. @if(d.image_count > 0){The source record references $[d.image_count] image asset(s).}</p></div>
+      </section>
+      <aside class="panel facts" aria-labelledby="facts-heading">
+        <h2 id="facts-heading">Object details</h2>
+        <dl>
+          <dt>Accession number</dt><dd>$[html_escape(d.accession_number)]</dd>
+          <dt>Object type</dt><dd>@if(d.object_type){$[html_escape(d.object_type)]} else {Not recorded}</dd>
+          <dt>Department</dt><dd>@if(d.department){$[html_escape(d.department)]} else {Not recorded}</dd>
+          <dt>Date</dt><dd>@if(d.date){$[html_escape(d.date)]} else {Not recorded}</dd>
+          <dt>Materials</dt><dd>@if(d.materials.size() > 0){$[html_escape(d.materials.join(", "))]} else {Not recorded}</dd>
+          <dt>Techniques</dt><dd>@if(d.techniques.size() > 0){$[html_escape(d.techniques.join(", "))]} else {Not recorded}</dd>
+          <dt>Makers</dt><dd>@if(d.makers.size() > 0){@for(m : d.makers){@if(m.role){$[html_escape(m.role)]: }@if(m.title){$[html_escape(m.title)]}@if(!loop.last){; }}} else {Not recorded}</dd>
+          <dt>Image assets referenced</dt><dd>$[d.image_count]</dd>
+          <dt>Source record</dt><dd><a href="$[attr_escape(d.source_uri)]" rel="nofollow noreferrer">$[html_escape(d.source_uri)]</a></dd>
+        </dl>
+      </aside>
+    </div>
+    @if(d.components.size() > 0){<section class="panel"><h2>Components</h2><ul>@for(c : d.components){<li>@if(c.name){<strong>$[html_escape(c.name)]</strong> — }$[html_escape(c.materials.join(", "))]</li>}</ul></section>}
+    @if(d.measurements.size() > 0){<section class="panel"><h2>Measurements</h2><ul>@for(m : d.measurements){<li>$[html_escape(m.type)]: $[html_escape(m.value)] $[html_escape(m.units)]</li>}</ul></section>}
+    <section class="panel licence"><h2>Data and image rights</h2><p>$[html_escape(d.license)]</p><p>$[html_escape(d.notice)]</p></section>
+  </article>
+</main>
+@content
+@input('templates/partials/footer.html')
+</body>
+</html>

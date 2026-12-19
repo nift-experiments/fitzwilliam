@@ -1,0 +1,17 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-listing">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <header class="page-header"><p class="eyebrow">Browse</p><h1>$[html_escape(d.title)]</h1><p class="lede">Client-side paginated listing loaded from a static JSON index. No search service is contacted.</p></header>
+  <div id="listing" data-endpoint="$[attr_escape(d.search_file)]" data-kind="$[attr_escape(d.title)]">
+    <div id="listing-status" class="status" role="status" aria-live="polite">Loading index…</div>
+    <ul id="listing-items" class="result-list"></ul>
+    <nav id="listing-pagination" class="pagination" aria-label="Result pages"></nav>
+  </div>
+  <noscript><p class="notice-panel">JavaScript is required for paginated browsing in this static experiment.</p></noscript>
+</main>
+@content
+@input('templates/partials/footer.html')
+<script src="@path('public/assets/fitz-search.js')"></script>
+</body>
+</html>

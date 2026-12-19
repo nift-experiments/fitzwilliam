@@ -1,0 +1,12 @@
+/id/object/10
+/id/object/100
+/id/object/1000
+/id/object/10000
+/id/agent/agent-178634
+/id/agent/agent-100014
+/id/exhibition/exhibition-1000
+/id/publication/publication-1001
+/id/terminology/term-100000
+/id/image/media-10000
+/id/image/iiif/media-1000052578
+/id/object/100000

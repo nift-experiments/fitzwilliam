@@ -1,0 +1,36 @@
+{
+  "mode": "cold",
+  "nift_bin": "/opt/campaign/tools/nift",
+  "seconds": 248.726,
+  "stages": {
+    "validate": {
+      "command": [
+        "/usr/bin/python3",
+        "/root/repos/fitzwilliam/scripts/fetch_data.py",
+        "--validate-only"
+      ],
+      "seconds": 5.983,
+      "stdout_tail": "{\n  \"dataset_repository\": \"https://github.com/FitzwilliamMuseum/fitz-collection-raw-data.git\",\n  \"dataset_commit\": \"067324b0bf1ae73b130a47ddfbd3a314b4ba7ccc\",\n  \"dataset_date\": \"2022-07-26\",\n  \"dataset_license\": \"CC0-1.0 (LICENSE.md); metadata only; no image binaries\",\n  \"collection_online_commit\": \"533c7649dad92ae3720f03705aaca4485fecb690\",\n  \"main_website_commit\": \"1837cc55605d7325b394829af605984746e45861\",\n  \"actual_counts\": {\n    \"objects-json\": 267125,\n    \"agents-json\": 42308,\n    \"exhibitions-json\": 2663,\n    \"publications-json\": 9586,\n    \"terminology-json\": 128922,\n    \"images-json\": 214478,\n    \"iiif-json\": 19346,\n    \"places-json\": 3389,\n    \"periods-json\": 1582\n  },\n  \"readme_claimed_counts\": {\n    \"objects\": 261725,\n    \"agents\": 42308,\n    \"exhibitions\": 2663,\n    \"makers\": 6000,\n    \"places\": 3726,\n    \"publications\": 10086,\n    \"images\": 214980,\n    \"iiif\": 19846\n  },\n  \"count_differences\": {\n    \"objects\": 5400,\n    \"agents\": 0,\n    \"exhibitions\": 0,\n    \"places\": -337,\n    \"publications\": -500,\n    \"images\": -502,\n    \"iiif\": -500\n  },\n  \"upstream_file_sha256\": {\n    \"LICENSE.md\": \"a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499\",\n    \"README.md\": \"b692d45b5eb9f6fbb100b2cff947a290ea8f9a3b655f58a4ac2b0966255cdf4f\",\n    \"CITATION.cff\": \"31b62b491c8e7794ad8e628bdef4e9fdabdf7f05901b295efae863abd2761b9e\"\n  },\n  \"validated_utc\": \"2026-12-19T13:01:28Z\",\n  \"note\": \"Raw repository is read-only upstream input; migrations never modify it. Makers-json is absent; makers are relationships/agents in the collection data.\"\n}\n",
+      "stderr_tail": ""
+    },
+    "nift_build": {
+      "command": [
+        "/opt/campaign/tools/nift",
+        "build",
+        "--all"
+      ],
+      "seconds": 240.755,
+      "stdout_tail": "\ud83d\udce6 684443 files built successfully\ntime taken: 240.705958 seconds\n",
+      "stderr_tail": ""
+    },
+    "search_index": {
+      "command": [
+        "/usr/bin/python3",
+        "/root/repos/fitzwilliam/scripts/build_search_index.py"
+      ],
+      "seconds": 1.988,
+      "stdout_tail": "{\n  \"families\": {\n    \"objects\": 267125,\n    \"agents\": 42308,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 128922\n  },\n  \"records\": 450604,\n  \"bytes\": 62254479,\n  \"seconds\": 1.921\n}\n",
+      "stderr_tail": ""
+    }
+  }
+}

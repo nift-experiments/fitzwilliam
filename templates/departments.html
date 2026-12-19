@@ -1,0 +1,12 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-departments">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <header class="page-header"><p class="eyebrow">Browse</p><h1>Departments</h1><p class="lede">Departments as recorded in object records in the public dataset.</p></header>
+  <ul class="link-grid">@for(dept : d.departments){<li><a href="$[attr_escape(dept.url)]">$[html_escape(dept.name)]</a></li>}</ul>
+  <p class="muted">Department pages are generated from the exact department strings in object metadata; no canonical department list has been invented.</p>
+</main>
+@content
+@input('templates/partials/footer.html')
+</body>
+</html>

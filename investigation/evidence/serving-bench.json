@@ -1,0 +1,711 @@
+{
+  "timestamp": "2026-12-19T13:29:22Z",
+  "routes": [
+    "/id/object/10",
+    "/id/object/100",
+    "/id/object/1000",
+    "/id/object/10000",
+    "/id/agent/agent-178634",
+    "/id/agent/agent-100014",
+    "/id/exhibition/exhibition-1000",
+    "/id/publication/publication-1001",
+    "/id/terminology/term-100000",
+    "/id/image/media-10000",
+    "/id/image/iiif/media-1000052578",
+    "/id/object/100000"
+  ],
+  "targets": {
+    "laravel_ordinary": {
+      "base": "http://127.0.0.1:8090",
+      "cache_mode": "ordinary/static",
+      "checks": {
+        "/id/object/10": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/100": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/1000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/10000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/agent/agent-178634": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/agent/agent-100014": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/exhibition/exhibition-1000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/publication/publication-1001": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/terminology/term-100000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/image/media-10000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/image/iiif/media-1000052578": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/100000": {
+          "status": "200",
+          "cache_header": null
+        }
+      },
+      "single": {
+        "object_10": {
+          "c1": {
+            "command": [
+              "wrk",
+              "-t",
+              "1",
+              "-c",
+              "1",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8090/id/object/10"
+            ],
+            "seconds": 6.01,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 162.95,
+              "transfer_per_sec": "390.03KB",
+              "req_per_sec_stats": {
+                "avg": "169.23",
+                "stdev": "98.51",
+                "max": "272.00"
+              },
+              "requests": 978,
+              "duration_s": 6.0,
+              "bytes_read": "2.29MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8090/id/object/10\n  1 threads and 1 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    19.72ms   30.50ms 119.13ms   83.20%\n    Req/Sec   169.23     98.51   272.00     62.50%\n  Latency Distribution\n     50%    3.81ms\n     75%   18.87ms\n     90%   75.48ms\n     99%  111.64ms\n  978 requests in 6.00s, 2.29MB read\nRequests/sec:    162.95\nTransfer/sec:    390.03KB\n",
+            "stderr": ""
+          },
+          "c4": {
+            "command": [
+              "wrk",
+              "-t",
+              "4",
+              "-c",
+              "4",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8090/id/object/10"
+            ],
+            "seconds": 6.02,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 388.06,
+              "transfer_per_sec": "0.91MB",
+              "req_per_sec_stats": {
+                "avg": "108.44",
+                "stdev": "61.26",
+                "max": "181.00"
+              },
+              "requests": 2334,
+              "duration_s": 6.01,
+              "bytes_read": "5.46MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8090/id/object/10\n  4 threads and 4 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    34.77ms   53.83ms 221.42ms   83.24%\n    Req/Sec   108.44     61.26   181.00     51.78%\n  Latency Distribution\n     50%    6.22ms\n     75%   35.67ms\n     90%  132.79ms\n     99%  197.24ms\n  2334 requests in 6.01s, 5.46MB read\nRequests/sec:    388.06\nTransfer/sec:      0.91MB\n",
+            "stderr": ""
+          },
+          "c16": {
+            "command": [
+              "wrk",
+              "-t",
+              "4",
+              "-c",
+              "16",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8090/id/object/10"
+            ],
+            "seconds": 6.02,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 375.93,
+              "transfer_per_sec": "0.88MB",
+              "req_per_sec_stats": {
+                "avg": "94.34",
+                "stdev": "36.32",
+                "max": "171.00"
+              },
+              "requests": 2260,
+              "duration_s": 6.01,
+              "bytes_read": "5.28MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8090/id/object/10\n  4 threads and 16 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    53.57ms   54.34ms 367.77ms   90.54%\n    Req/Sec    94.34     36.32   171.00     67.08%\n  Latency Distribution\n     50%   34.42ms\n     75%   48.07ms\n     90%  102.62ms\n     99%  287.00ms\n  2260 requests in 6.01s, 5.28MB read\nRequests/sec:    375.93\nTransfer/sec:      0.88MB\n",
+            "stderr": ""
+          }
+        }
+      },
+      "mixed": {
+        "c16": {
+          "command": [
+            "wrk",
+            "-t",
+            "4",
+            "-c",
+            "16",
+            "-d",
+            "6s",
+            "--latency",
+            "-s",
+            "/tmp/fitz-mixed.lua",
+            "http://127.0.0.1:8090/"
+          ],
+          "seconds": 6.02,
+          "rc": 0,
+          "parsed": {
+            "requests_per_sec": 369.07,
+            "transfer_per_sec": "817.22KB",
+            "req_per_sec_stats": {
+              "avg": "92.62",
+              "stdev": "36.74",
+              "max": "170.00"
+            },
+            "requests": 2219,
+            "duration_s": 6.01,
+            "bytes_read": "4.80MB",
+            "non_2xx_or_errors": 0
+          },
+          "stdout": "Running 6s test @ http://127.0.0.1:8090/\n  4 threads and 16 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    56.35ms   60.02ms 425.28ms   90.50%\n    Req/Sec    92.62     36.74   170.00     66.25%\n  Latency Distribution\n     50%   35.49ms\n     75%   49.16ms\n     90%  110.70ms\n     99%  314.52ms\n  2219 requests in 6.01s, 4.80MB read\nRequests/sec:    369.07\nTransfer/sec:    817.22KB\n",
+          "stderr": ""
+        }
+      }
+    },
+    "laravel_full_page_cache": {
+      "base": "http://127.0.0.1:8092",
+      "cache_mode": "full-page cache (warm)",
+      "checks": {
+        "/id/object/10": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/object/100": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/object/1000": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/object/10000": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/agent/agent-178634": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/agent/agent-100014": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/exhibition/exhibition-1000": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/publication/publication-1001": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/terminology/term-100000": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/image/media-10000": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/image/iiif/media-1000052578": {
+          "status": "200",
+          "cache_header": "hit"
+        },
+        "/id/object/100000": {
+          "status": "200",
+          "cache_header": "hit"
+        }
+      },
+      "single": {
+        "object_10": {
+          "c1": {
+            "command": [
+              "wrk",
+              "-t",
+              "1",
+              "-c",
+              "1",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8092/id/object/10"
+            ],
+            "seconds": 6.0,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 379.7,
+              "transfer_per_sec": "582.52KB",
+              "req_per_sec_stats": {
+                "avg": "381.42",
+                "stdev": "11.31",
+                "max": "404.00"
+              },
+              "requests": 2279,
+              "duration_s": 6.0,
+              "bytes_read": "3.41MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8092/id/object/10\n  1 threads and 1 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     2.63ms  184.77us   5.61ms   82.06%\n    Req/Sec   381.42     11.31   404.00     61.67%\n  Latency Distribution\n     50%    2.69ms\n     75%    2.73ms\n     90%    2.75ms\n     99%    2.98ms\n  2279 requests in 6.00s, 3.41MB read\nRequests/sec:    379.70\nTransfer/sec:    582.52KB\n",
+            "stderr": ""
+          },
+          "c4": {
+            "command": [
+              "wrk",
+              "-t",
+              "4",
+              "-c",
+              "4",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8092/id/object/10"
+            ],
+            "seconds": 6.03,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 905.27,
+              "transfer_per_sec": "1.36MB",
+              "req_per_sec_stats": {
+                "avg": "227.75",
+                "stdev": "13.54",
+                "max": "262.00"
+              },
+              "requests": 5456,
+              "duration_s": 6.03,
+              "bytes_read": "8.17MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8092/id/object/10\n  4 threads and 4 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     4.41ms    0.87ms  15.76ms   77.39%\n    Req/Sec   227.75     13.54   262.00     64.58%\n  Latency Distribution\n     50%    4.22ms\n     75%    4.79ms\n     90%    5.48ms\n     99%    7.18ms\n  5456 requests in 6.03s, 8.17MB read\nRequests/sec:    905.27\nTransfer/sec:      1.36MB\n",
+            "stderr": ""
+          },
+          "c16": {
+            "command": [
+              "wrk",
+              "-t",
+              "4",
+              "-c",
+              "16",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8092/id/object/10"
+            ],
+            "seconds": 6.01,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 933.42,
+              "transfer_per_sec": "1.40MB",
+              "req_per_sec_stats": {
+                "avg": "234.58",
+                "stdev": "9.38",
+                "max": "260.00"
+              },
+              "requests": 5609,
+              "duration_s": 6.01,
+              "bytes_read": "8.41MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8092/id/object/10\n  4 threads and 16 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    17.10ms    1.83ms  28.84ms   71.96%\n    Req/Sec   234.58      9.38   260.00     78.33%\n  Latency Distribution\n     50%   16.86ms\n     75%   18.01ms\n     90%   19.60ms\n     99%   22.02ms\n  5609 requests in 6.01s, 8.41MB read\nRequests/sec:    933.42\nTransfer/sec:      1.40MB\n",
+            "stderr": ""
+          }
+        }
+      },
+      "mixed": {
+        "c16": {
+          "command": [
+            "wrk",
+            "-t",
+            "4",
+            "-c",
+            "16",
+            "-d",
+            "6s",
+            "--latency",
+            "-s",
+            "/tmp/fitz-mixed.lua",
+            "http://127.0.0.1:8092/"
+          ],
+          "seconds": 6.11,
+          "rc": 0,
+          "parsed": {
+            "requests_per_sec": 941.42,
+            "transfer_per_sec": "1.25MB",
+            "req_per_sec_stats": {
+              "avg": "239.07",
+              "stdev": "36.62",
+              "max": "790.00"
+            },
+            "requests": 5742,
+            "duration_s": 6.1,
+            "bytes_read": "7.60MB",
+            "non_2xx_or_errors": 0
+          },
+          "stdout": "Running 6s test @ http://127.0.0.1:8092/\n  4 threads and 16 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    16.77ms    2.24ms  25.75ms   79.59%\n    Req/Sec   239.07     36.62   790.00     99.17%\n  Latency Distribution\n     50%   16.64ms\n     75%   17.74ms\n     90%   19.53ms\n     99%   21.75ms\n  5742 requests in 6.10s, 7.60MB read\nRequests/sec:    941.42\nTransfer/sec:      1.25MB\n",
+          "stderr": ""
+        }
+      }
+    },
+    "nift_faithful_static": {
+      "base": "http://127.0.0.1:8091",
+      "cache_mode": "ordinary/static",
+      "checks": {
+        "/id/object/10": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/100": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/1000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/10000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/agent/agent-178634": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/agent/agent-100014": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/exhibition/exhibition-1000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/publication/publication-1001": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/terminology/term-100000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/image/media-10000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/image/iiif/media-1000052578": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/100000": {
+          "status": "200",
+          "cache_header": null
+        }
+      },
+      "single": {
+        "object_10": {
+          "c1": {
+            "command": [
+              "wrk",
+              "-t",
+              "1",
+              "-c",
+              "1",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8091/id/object/10"
+            ],
+            "seconds": 6.0,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 16483.54,
+              "transfer_per_sec": "82.28MB",
+              "requests": 98904,
+              "duration_s": 6.0,
+              "bytes_read": "493.68MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8091/id/object/10\n  1 threads and 1 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    58.56us   10.31us 302.00us   81.54%\n    Req/Sec    16.57k     1.05k   18.16k    80.00%\n  Latency Distribution\n     50%   55.00us\n     75%   58.00us\n     90%   73.00us\n     99%   90.00us\n  98904 requests in 6.00s, 493.68MB read\nRequests/sec:  16483.54\nTransfer/sec:     82.28MB\n",
+            "stderr": ""
+          },
+          "c4": {
+            "command": [
+              "wrk",
+              "-t",
+              "4",
+              "-c",
+              "4",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8091/id/object/10"
+            ],
+            "seconds": 6.1,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 37330.56,
+              "transfer_per_sec": "186.34MB",
+              "requests": 227728,
+              "duration_s": 6.1,
+              "bytes_read": "1.11GB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8091/id/object/10\n  4 threads and 4 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   107.24us   76.72us   3.76ms   98.99%\n    Req/Sec     9.38k     1.20k   13.38k    71.72%\n  Latency Distribution\n     50%   99.00us\n     75%  110.00us\n     90%  142.00us\n     99%  184.00us\n  227728 requests in 6.10s, 1.11GB read\nRequests/sec:  37330.56\nTransfer/sec:    186.34MB\n",
+            "stderr": ""
+          },
+          "c16": {
+            "command": [
+              "wrk",
+              "-t",
+              "4",
+              "-c",
+              "16",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8091/id/object/10"
+            ],
+            "seconds": 6.01,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 53106.77,
+              "transfer_per_sec": "265.08MB",
+              "requests": 319023,
+              "duration_s": 6.01,
+              "bytes_read": "1.56GB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8091/id/object/10\n  4 threads and 16 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   378.01us  429.44us   6.02ms   91.04%\n    Req/Sec    13.36k     1.45k   16.87k    71.25%\n  Latency Distribution\n     50%  249.00us\n     75%  380.00us\n     90%  729.00us\n     99%    2.37ms\n  319023 requests in 6.01s, 1.56GB read\nRequests/sec:  53106.77\nTransfer/sec:    265.08MB\n",
+            "stderr": ""
+          }
+        }
+      },
+      "mixed": {
+        "c16": {
+          "command": [
+            "wrk",
+            "-t",
+            "4",
+            "-c",
+            "16",
+            "-d",
+            "6s",
+            "--latency",
+            "-s",
+            "/tmp/fitz-mixed.lua",
+            "http://127.0.0.1:8091/"
+          ],
+          "seconds": 6.1,
+          "rc": 0,
+          "parsed": {
+            "requests_per_sec": 50223.92,
+            "transfer_per_sec": "220.99MB",
+            "requests": 306356,
+            "duration_s": 6.1,
+            "bytes_read": "1.32GB",
+            "non_2xx_or_errors": 0
+          },
+          "stdout": "Running 6s test @ http://127.0.0.1:8091/\n  4 threads and 16 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   365.06us  384.35us   5.04ms   91.92%\n    Req/Sec    12.77k     2.26k   36.69k    87.97%\n  Latency Distribution\n     50%  258.00us\n     75%  395.00us\n     90%  654.00us\n     99%    2.23ms\n  306356 requests in 6.10s, 1.32GB read\nRequests/sec:  50223.92\nTransfer/sec:    220.99MB\n",
+          "stderr": ""
+        }
+      }
+    },
+    "nift_agent_static": {
+      "base": "http://127.0.0.1:8093",
+      "cache_mode": "ordinary/static",
+      "checks": {
+        "/id/object/10": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/100": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/1000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/10000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/agent/agent-178634": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/agent/agent-100014": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/exhibition/exhibition-1000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/publication/publication-1001": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/terminology/term-100000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/image/media-10000": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/image/iiif/media-1000052578": {
+          "status": "200",
+          "cache_header": null
+        },
+        "/id/object/100000": {
+          "status": "200",
+          "cache_header": null
+        }
+      },
+      "single": {
+        "object_10": {
+          "c1": {
+            "command": [
+              "wrk",
+              "-t",
+              "1",
+              "-c",
+              "1",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8093/id/object/10"
+            ],
+            "seconds": 6.1,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 17053.12,
+              "transfer_per_sec": "47.62MB",
+              "requests": 104026,
+              "duration_s": 6.1,
+              "bytes_read": "290.48MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8093/id/object/10\n  1 threads and 1 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency    56.39us    7.04us 249.00us   87.07%\n    Req/Sec    17.14k   805.94    17.62k    91.80%\n  Latency Distribution\n     50%   54.00us\n     75%   54.00us\n     90%   69.00us\n     99%   84.00us\n  104026 requests in 6.10s, 290.48MB read\nRequests/sec:  17053.12\nTransfer/sec:     47.62MB\n",
+            "stderr": ""
+          },
+          "c4": {
+            "command": [
+              "wrk",
+              "-t",
+              "4",
+              "-c",
+              "4",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8093/id/object/10"
+            ],
+            "seconds": 6.1,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 38911.19,
+              "transfer_per_sec": "108.65MB",
+              "requests": 237337,
+              "duration_s": 6.1,
+              "bytes_read": "662.73MB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8093/id/object/10\n  4 threads and 4 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   105.61us   99.32us   3.76ms   98.59%\n    Req/Sec     9.78k     1.33k   14.71k    76.23%\n  Latency Distribution\n     50%   93.00us\n     75%  106.00us\n     90%  138.00us\n     99%  243.00us\n  237337 requests in 6.10s, 662.73MB read\nRequests/sec:  38911.19\nTransfer/sec:    108.65MB\n",
+            "stderr": ""
+          },
+          "c16": {
+            "command": [
+              "wrk",
+              "-t",
+              "4",
+              "-c",
+              "16",
+              "-d",
+              "6s",
+              "--latency",
+              "http://127.0.0.1:8093/id/object/10"
+            ],
+            "seconds": 6.1,
+            "rc": 0,
+            "parsed": {
+              "requests_per_sec": 53121.12,
+              "transfer_per_sec": "148.33MB",
+              "requests": 324041,
+              "duration_s": 6.1,
+              "bytes_read": "0.88GB",
+              "non_2xx_or_errors": 0
+            },
+            "stdout": "Running 6s test @ http://127.0.0.1:8093/id/object/10\n  4 threads and 16 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   384.88us  455.83us   6.22ms   90.82%\n    Req/Sec    13.50k     2.33k   39.16k    84.23%\n  Latency Distribution\n     50%  243.00us\n     75%  384.00us\n     90%  772.00us\n     99%    2.47ms\n  324041 requests in 6.10s, 0.88GB read\nRequests/sec:  53121.12\nTransfer/sec:    148.33MB\n",
+            "stderr": ""
+          }
+        }
+      },
+      "mixed": {
+        "c16": {
+          "command": [
+            "wrk",
+            "-t",
+            "4",
+            "-c",
+            "16",
+            "-d",
+            "6s",
+            "--latency",
+            "-s",
+            "/tmp/fitz-mixed.lua",
+            "http://127.0.0.1:8093/"
+          ],
+          "seconds": 6.01,
+          "rc": 0,
+          "parsed": {
+            "requests_per_sec": 51521.63,
+            "transfer_per_sec": "132.86MB",
+            "requests": 309580,
+            "duration_s": 6.01,
+            "bytes_read": "798.32MB",
+            "non_2xx_or_errors": 0
+          },
+          "stdout": "Running 6s test @ http://127.0.0.1:8093/\n  4 threads and 16 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   356.58us  367.83us   4.42ms   91.65%\n    Req/Sec    12.96k     1.71k   17.86k    73.33%\n  Latency Distribution\n     50%  250.00us\n     75%  388.00us\n     90%  646.00us\n     99%    2.13ms\n  309580 requests in 6.01s, 798.32MB read\nRequests/sec:  51521.63\nTransfer/sec:    132.86MB\n",
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "machine": {
+    "cpu": "AMD EPYC 7713 64-Core Processor\npc-q35-10.1  CPU @ 2.0GHz",
+    "nproc": "4"
+  }
+}

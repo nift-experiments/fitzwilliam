@@ -1,0 +1,43 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-home">
+@input('templates/partials/header.html')
+<main id="content">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Fitzwilliam Museum · public collection metadata</p>
+      <h1>Explore a museum collection,<br>published as a fast static site.</h1>
+      <p class="lede">An independent, unofficial Nift Labs migration experiment built from the museum's public collection dataset. Metadata only — artwork and photograph images are not reproduced.</p>
+      <form class="hero-search" action="/search" method="get" role="search"><label class="sr-only" for="hero-q">Search the collection</label><input id="hero-q" name="q" type="search" placeholder="Search titles, accession numbers, departments…"><button type="submit">Search</button></form>
+    </div>
+  </section>
+  <div class="wrap">
+    <section aria-labelledby="stats-heading">
+      <h2 id="stats-heading" class="section-title">Collection at a glance</h2>
+      <div class="stat-grid">
+        <a class="stat-card" href="/search"><strong>$[d.count_objects]</strong><span>Object records</span></a>
+        <a class="stat-card" href="/id/agent/"><strong>$[d.count_agents]</strong><span>Agent records</span></a>
+        <a class="stat-card" href="/id/exhibition/"><strong>$[d.count_exhibitions]</strong><span>Exhibitions</span></a>
+        <a class="stat-card" href="/id/publication/"><strong>$[d.count_publications]</strong><span>Publications</span></a>
+        <a class="stat-card" href="/id/terminology/"><strong>$[d.count_terminology]</strong><span>Terminology records</span></a>
+        <a class="stat-card" href="/search"><strong>$[d.count_images]</strong><span>Image metadata records</span></a>
+        <a class="stat-card" href="/search"><strong>$[d.count_iiif]</strong><span>IIIF metadata records</span></a>
+        <a class="stat-card" href="/id/departments"><strong>$[d.department_count]</strong><span>Departments</span></a>
+      </div>
+      <p class="muted">Total published routes: $[d.total_routes]. Source dataset commit <code>067324b0</code> (2022-07-26). Counts reflect the actual pinned dataset and may differ from the upstream README.</p>
+    </section>
+    <section aria-labelledby="browse-heading">
+      <h2 id="browse-heading" class="section-title">Browse the collection</h2>
+      <div class="browse-grid">
+        <article class="panel"><h3><a href="/search">Search all records</a></h3><p>Search object titles, accession numbers and departments, or browse agent, exhibition and publication indexes with client-side pagination.</p></article>
+        <article class="panel"><h3><a href="/id/departments">Departments</a></h3><p>Explore the museum's collecting departments as recorded in the public dataset.</p></article>
+        <article class="panel"><h3><a href="/id/places/">Places &amp; periods</a></h3><p>Controlled place and period records from the collection dataset.</p></article>
+        <article class="panel"><h3><a href="/api">Data, API &amp; attribution</a></h3><p>Dataset provenance, licence notes, route conventions and limits of this experiment.</p></article>
+      </div>
+    </section>
+    <section class="notice-panel" aria-label="Scope notice"><h2>What this experiment is — and is not</h2><p>This is a static migration of the public collection catalogue built with Nift. It reproduces object, agent, exhibition, publication, terminology, image-metadata and IIIF-metadata routes from the public dataset. It is not the live Fitzwilliam Museum website, does not include private CMS content or search services, and does not redistribute image binaries. For the museum's official collection site visit <a href="https://collection.fitzmuseum.cam.ac.uk/" rel="nofollow noreferrer">collection.fitzmuseum.cam.ac.uk</a>.</p></section>
+  </div>
+</main>
+@content
+@input('templates/partials/footer.html')
+</body>
+</html>

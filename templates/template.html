@@ -1,9 +1,8 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		@input("templates/head.html")
-	</head>
-	<body>
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-fallback">
+@input('templates/partials/header.html')
+<main id="content" class="wrap"><article class="record"><header class="record-header"><h1>$[html_escape(d.title)]</h1></header><section class="panel"><p>$[html_escape(d.notice)]</p></section></article></main>
 @content
-	</body>
+@input('templates/partials/footer.html')
+</body>
 </html>

@@ -1,0 +1,125 @@
+{
+  "name": "fitzwilliam",
+  "agent": false,
+  "incremental": [
+    {
+      "edited_records": 1,
+      "build": {
+        "command": [
+          "/opt/campaign/tools/nift",
+          "build"
+        ],
+        "seconds": 55.909,
+        "rc": 0,
+        "peak_rss_mb": 982.1,
+        "stdout": "built id/object/10\n    \u21b3 dependency changed: generated/data/routes/id/object/10.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 55.839233 seconds\n",
+        "stderr": ""
+      },
+      "changed_records": 1,
+      "all_changed": true,
+      "restore_build": {
+        "command": [
+          "/opt/campaign/tools/nift",
+          "build"
+        ],
+        "seconds": 54.571,
+        "rc": 0,
+        "peak_rss_mb": 984.6,
+        "stdout": "built id/object/10\n    \u21b3 dependency changed: generated/data/routes/id/object/10.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 54.518619 seconds\n",
+        "stderr": ""
+      },
+      "restored": true
+    },
+    {
+      "edited_records": 10,
+      "build": {
+        "command": [
+          "/opt/campaign/tools/nift",
+          "build"
+        ],
+        "seconds": 51.515,
+        "rc": 0,
+        "peak_rss_mb": 984.6,
+        "stdout": "built id/object/10\n    \u21b3 dependency changed: generated/data/routes/id/object/10.json\nbuilt id/object/100\n    \u21b3 dependency changed: generated/data/routes/id/object/100.json\nbuilt id/object/1000\n    \u21b3 dependency changed: generated/data/routes/id/object/1000.json\nbuilt id/object/10000\n    \u21b3 dependency changed: generated/data/routes/id/object/10000.json\nbuilt id/object/100000\n    \u21b3 dependency changed: generated/data/routes/id/object/100000.json\nbuilt id/object/100000003\n    \u21b3 dependency changed: generated/data/routes/id/object/100000003.json\nbuilt id/object/100000004\n    \u21b3 dependency changed: generated/data/routes/id/object/100000004.json\nbuilt id/object/100000005\n    \u21b3 dependency changed: generated/data/routes/id/object/100000005.json\nbuilt id/object/100000006\n    \u21b3 dependency changed: generated/data/routes/id/object/100000006.json\nbuilt id/object/100000007\n    \u21b3 dependency changed: generated/data/routes/id/object/100000007.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 51.464179 seconds\n",
+        "stderr": ""
+      },
+      "changed_records": 10,
+      "all_changed": true,
+      "restore_build": {
+        "command": [
+          "/opt/campaign/tools/nift",
+          "build"
+        ],
+        "seconds": 51.186,
+        "rc": 0,
+        "peak_rss_mb": 984.6,
+        "stdout": "built id/object/10\n    \u21b3 dependency changed: generated/data/routes/id/object/10.json\nbuilt id/object/100\n    \u21b3 dependency changed: generated/data/routes/id/object/100.json\nbuilt id/object/1000\n    \u21b3 dependency changed: generated/data/routes/id/object/1000.json\nbuilt id/object/10000\n    \u21b3 dependency changed: generated/data/routes/id/object/10000.json\nbuilt id/object/100000\n    \u21b3 dependency changed: generated/data/routes/id/object/100000.json\nbuilt id/object/100000003\n    \u21b3 dependency changed: generated/data/routes/id/object/100000003.json\nbuilt id/object/100000004\n    \u21b3 dependency changed: generated/data/routes/id/object/100000004.json\nbuilt id/object/100000005\n    \u21b3 dependency changed: generated/data/routes/id/object/100000005.json\nbuilt id/object/100000006\n    \u21b3 dependency changed: generated/data/routes/id/object/100000006.json\nbuilt id/object/100000007\n    \u21b3 dependency changed: generated/data/routes/id/object/100000007.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 51.134841 seconds\n",
+        "stderr": ""
+      },
+      "restored": true
+    },
+    {
+      "edited_records": 100,
+      "build": {
+        "command": [
+          "/opt/campaign/tools/nift",
+          "build"
+        ],
+        "seconds": 51.241,
+        "rc": 0,
+        "peak_rss_mb": 984.8,
+        "stdout": ".json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000065.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000066.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000067.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000068.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000069.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/10000007.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000070.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000071.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000072.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000073.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000074.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000075.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000076.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000077.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000078.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000079.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/10000008.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000080.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000081.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000082.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000083.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000084.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000085.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000086.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000087.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000088.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000089.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/10000009.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000090.json \u2192 1 file\naffected files: id/object/10, id/object/100, id/object/1000, id/object/10000, id/object/100000  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 51.196922 seconds\n",
+        "stderr": ""
+      },
+      "changed_records": 100,
+      "all_changed": true,
+      "restore_build": {
+        "command": [
+          "/opt/campaign/tools/nift",
+          "build"
+        ],
+        "seconds": 50.307,
+        "rc": 0,
+        "peak_rss_mb": 984.8,
+        "stdout": ".json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000065.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000066.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000067.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000068.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000069.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/10000007.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000070.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000071.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000072.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000073.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000074.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000075.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000076.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000077.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000078.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000079.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/10000008.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000080.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000081.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000082.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000083.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000084.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000085.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000086.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000087.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000088.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000089.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/10000009.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/id/object/100000090.json \u2192 1 file\naffected files: id/object/10, id/object/100, id/object/1000, id/object/10000, id/object/100000  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 50.262815 seconds\n",
+        "stderr": ""
+      },
+      "restored": true
+    }
+  ],
+  "recovery": {
+    "deleted": [
+      "public/id/object/100.html",
+      ".nift/public/id/object/100.info.json"
+    ],
+    "build": {
+      "command": [
+        "/opt/campaign/tools/nift",
+        "build"
+      ],
+      "seconds": 49.847,
+      "rc": 0,
+      "peak_rss_mb": 984.5,
+      "stdout": "built id/object/100\n    \u21b3 generated output is missing\n    \u21b3 page build metadata is missing\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 49.801906 seconds\n",
+      "stderr": ""
+    },
+    "recovered": true
+  },
+  "search_index": {
+    "run": {
+      "command": [
+        "/usr/bin/python3",
+        "/root/repos/fitzwilliam/scripts/build_search_index.py"
+      ],
+      "seconds": 1.96,
+      "rc": 0,
+      "peak_rss_mb": 384.5,
+      "stdout": "{\n  \"families\": {\n    \"objects\": 267125,\n    \"agents\": 42308,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 128922\n  },\n  \"records\": 450604,\n  \"bytes\": 62254479,\n  \"seconds\": 1.867\n}\n",
+      "stderr": ""
+    }
+  },
+  "watch": {},
+  "machine": {
+    "nproc": 4
+  }
+}

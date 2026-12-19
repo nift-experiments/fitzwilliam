@@ -1,0 +1,12 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-department">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/id/departments">Departments</a><span aria-hidden="true">/</span><span aria-current="page">$[html_escape(d.department)]</span></nav>
+  <header class="page-header"><p class="eyebrow">Department</p><h1>$[html_escape(d.department)]</h1><p class="lede">Objects in this department can be found through <a href="/search?q=$[attr_escape(d.department)]">collection search</a>.</p></header>
+  <section class="panel"><h2>About this page</h2><p>This page preserves the department label exactly as recorded in the source metadata. A machine-readable per-department object index is not included in the faithful migration scope.</p></section>
+</main>
+@content
+@input('templates/partials/footer.html')
+</body>
+</html>

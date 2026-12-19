@@ -1,0 +1,12 @@
+{
+  "families": {
+    "objects": 267125,
+    "agents": 42308,
+    "exhibitions": 2663,
+    "publications": 9586,
+    "terminology": 128922
+  },
+  "records": 450604,
+  "bytes": 62254479,
+  "seconds": 1.866
+}

@@ -1,0 +1,25 @@
+{
+  "checked_routes": 684443,
+  "route_errors": [],
+  "route_error_count": 0,
+  "raw_checked": 13696,
+  "raw_sample_step": 50,
+  "raw_errors": [],
+  "raw_error_count": 0,
+  "links": {
+    "pages_checked": 200,
+    "links_checked": 2800,
+    "errors": [],
+    "error_count": 0
+  },
+  "search_counts": {
+    "objects": 267125,
+    "agents": 42308,
+    "exhibitions": 2663,
+    "publications": 9586,
+    "terminology": 128922
+  },
+  "search_errors": [],
+  "seconds": 51.837,
+  "ok": true
+}

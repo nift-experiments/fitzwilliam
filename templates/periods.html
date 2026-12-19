@@ -1,0 +1,11 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-periods">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <header class="page-header"><p class="eyebrow">Controlled vocabularies</p><h1>Periods</h1><p class="lede">The public dataset contains period authority records. This scope note records them explicitly rather than inventing pages without upstream route evidence.</p></header>
+  <section class="panel"><h2>Scope note</h2><p>Raw period records: 1,582. They remain in the pinned dataset; terminology records (128,922) are published as individual pages. Period terms can be added in a later extension if required.</p></section>
+</main>
+@content
+@input('templates/partials/footer.html')
+</body>
+</html>

@@ -1,0 +1,10 @@
+NOTICE
+
+Independent Nift Labs experiment. Not affiliated with or endorsed by the Fitzwilliam Museum.
+
+Upstream collection application: FitzwilliamMuseum/fitz-collection-online @ 533c7649dad92ae3720f03705aaca4485fecb690 (GPL-3.0; see licenses/).
+Upstream main website: FitzwilliamMuseum/fitz-main-website @ 1837cc55605d7325b394829af605984746e45861.
+Public collection metadata: FitzwilliamMuseum/fitz-collection-raw-data @ 067324b0bf1ae73b130a47ddfbd3a314b4ba7ccc (CC0 1.0; see licenses/).
+
+No image binaries are redistributed and no remote images are requested.
+This is not the live museum website and does not reproduce private CMS content, live search services or museum branding.

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>@if(d.meta_title){$[html_escape(d.meta_title)] | Fitzwilliam Collection Explorer} else {Fitzwilliam Collection Explorer}</title>
+  <meta name="description" content="$[attr_escape(d.meta_description)]">
+  <link rel="canonical" href="$[attr_escape(d.url)]">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fitzwilliam Collection Explorer (Nift Labs experiment)">
+  <meta property="og:title" content="$[attr_escape(d.meta_title)]">
+  <meta property="og:description" content="$[attr_escape(d.meta_description)]">
+  <meta property="og:url" content="$[attr_escape(d.url)]">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231d3557'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='18' font-family='Georgia' fill='%23f1faee'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="@path('public/assets/fitz.css')">
+</head>

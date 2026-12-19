@@ -1,0 +1,16 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-image">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/search">Objects</a><span aria-hidden="true">/</span><span aria-current="page">Image metadata</span></nav>
+  <article class="record">
+    <header class="record-header"><p class="eyebrow">Image metadata record</p><h1>$[html_escape(d.title)]</h1></header>
+    <div class="image-placeholder" role="note"><strong>Image not reproduced</strong><p>This page preserves image metadata only. It does not redistribute the image binary or load a remote image.</p></div>
+    <section class="panel"><h2>Image metadata</h2><dl><dt>Image identifier</dt><dd>$[html_escape(d.id)]</dd><dt>Related object identifier</dt><dd>@if(d.object_id){$[html_escape(d.object_id)]} else {Not recorded}</dd><dt>Source record</dt><dd><a href="$[attr_escape(d.source_uri)]" rel="nofollow noreferrer">$[html_escape(d.source_uri)]</a></dd></dl></section>
+    <section class="panel licence"><h2>Data and image rights</h2><p>$[html_escape(d.license)]</p><p>$[html_escape(d.notice)]</p></section>
+  </article>
+</main>
+@content
+@input('templates/partials/footer.html')
+</body>
+</html>

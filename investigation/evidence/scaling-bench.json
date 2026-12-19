@@ -1,0 +1,227 @@
+{
+  "sizes_per_family": [
+    1000,
+    10000,
+    50000
+  ],
+  "implementations": {
+    "fitzwilliam": [
+      {
+        "limit_per_family": 1000,
+        "routes": 7012,
+        "families": {
+          "objects": 1000,
+          "agents": 1000,
+          "exhibitions": 1000,
+          "publications": 1000,
+          "terminology": 1000,
+          "images": 1000,
+          "iiif": 1000
+        },
+        "prepare": {
+          "seconds": 15.546,
+          "rc": 0,
+          "peak_rss_mb": 308.7,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"seconds\": 15.448,\n  \"routes\": 7012,\n  \"families\": {\n    \"objects\": 1000,\n    \"agents\": 1000,\n    \"exhibitions\": 1000,\n    \"publications\": 1000,\n    \"terminology\": 1000,\n    \"images\": 1000,\n    \"iiif\": 1000\n  },\n  \"content_files\": 7012,\n  \"search_source_bytes\": 651518\n}\n"
+        },
+        "nift_build_all": {
+          "seconds": 2.588,
+          "rc": 0,
+          "peak_rss_mb": 18.4,
+          "stderr_tail": "",
+          "stdout_tail": "\ud83d\udce6 7012 files built successfully\ntime taken: 2.573806 seconds\n"
+        },
+        "search_index": {
+          "seconds": 0.057,
+          "rc": 0,
+          "peak_rss_mb": 14.4,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"families\": {\n    \"objects\": 1000,\n    \"agents\": 1000,\n    \"exhibitions\": 1000,\n    \"publications\": 1000,\n    \"terminology\": 1000\n  },\n  \"records\": 5000,\n  \"bytes\": 651523,\n  \"seconds\": 0.019\n}\n"
+        },
+        "output_bytes": 29243987
+      },
+      {
+        "limit_per_family": 10000,
+        "routes": 62264,
+        "families": {
+          "objects": 10000,
+          "agents": 10000,
+          "exhibitions": 2663,
+          "publications": 9586,
+          "terminology": 10000,
+          "images": 10000,
+          "iiif": 10000
+        },
+        "prepare": {
+          "seconds": 50.801,
+          "rc": 0,
+          "peak_rss_mb": 337.6,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"seconds\": 50.664,\n  \"routes\": 62264,\n  \"families\": {\n    \"objects\": 10000,\n    \"agents\": 10000,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 10000,\n    \"images\": 10000,\n    \"iiif\": 10000\n  },\n  \"content_files\": 62264,\n  \"search_source_bytes\": 5339010\n}\n"
+        },
+        "nift_build_all": {
+          "seconds": 24.81,
+          "rc": 0,
+          "peak_rss_mb": 100.7,
+          "stderr_tail": "",
+          "stdout_tail": "\ud83d\udce6 62264 files built successfully\ntime taken: 24.799154 seconds\n"
+        },
+        "search_index": {
+          "seconds": 0.212,
+          "rc": 0,
+          "peak_rss_mb": 26.2,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"families\": {\n    \"objects\": 10000,\n    \"agents\": 10000,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 10000\n  },\n  \"records\": 42249,\n  \"bytes\": 5339015,\n  \"seconds\": 0.16\n}\n"
+        },
+        "output_bytes": 262021791
+      },
+      {
+        "limit_per_family": 50000,
+        "routes": 223918,
+        "families": {
+          "objects": 50000,
+          "agents": 42308,
+          "exhibitions": 2663,
+          "publications": 9586,
+          "terminology": 50000,
+          "images": 50000,
+          "iiif": 19346
+        },
+        "prepare": {
+          "seconds": 162.107,
+          "rc": 0,
+          "peak_rss_mb": 531.3,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"seconds\": 161.834,\n  \"routes\": 223918,\n  \"families\": {\n    \"objects\": 50000,\n    \"agents\": 42308,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 50000,\n    \"images\": 50000,\n    \"iiif\": 19346\n  },\n  \"content_files\": 223918,\n  \"search_source_bytes\": 18903342\n}\n"
+        },
+        "nift_build_all": {
+          "seconds": 98.204,
+          "rc": 0,
+          "peak_rss_mb": 337.4,
+          "stderr_tail": "",
+          "stdout_tail": "\ud83d\udce6 223918 files built successfully\ntime taken: 98.170045 seconds\n"
+        },
+        "search_index": {
+          "seconds": 0.698,
+          "rc": 0,
+          "peak_rss_mb": 81.0,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"families\": {\n    \"objects\": 50000,\n    \"agents\": 42308,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 50000\n  },\n  \"records\": 154557,\n  \"bytes\": 18903347,\n  \"seconds\": 0.628\n}\n"
+        },
+        "output_bytes": 941621457
+      }
+    ],
+    "fitzwilliam-agent": [
+      {
+        "limit_per_family": 1000,
+        "routes": 7012,
+        "families": {
+          "objects": 1000,
+          "agents": 1000,
+          "exhibitions": 1000,
+          "publications": 1000,
+          "terminology": 1000,
+          "images": 1000,
+          "iiif": 1000
+        },
+        "prepare": {
+          "seconds": 13.907,
+          "rc": 0,
+          "peak_rss_mb": 316.8,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"seconds\": 13.819,\n  \"routes\": 7012,\n  \"families\": {\n    \"objects\": 1000,\n    \"agents\": 1000,\n    \"exhibitions\": 1000,\n    \"publications\": 1000,\n    \"terminology\": 1000,\n    \"images\": 1000,\n    \"iiif\": 1000\n  },\n  \"content_files\": 7012,\n  \"search_source_bytes\": 452537\n}\n"
+        },
+        "nift_build_all": {
+          "seconds": 2.929,
+          "rc": 0,
+          "peak_rss_mb": 18.7,
+          "stderr_tail": "",
+          "stdout_tail": "\ud83d\udce6 7012 files built successfully\ntime taken: 2.924286 seconds\n"
+        },
+        "search_index": {
+          "seconds": 0.049,
+          "rc": 0,
+          "peak_rss_mb": 13.7,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"families\": {\n    \"objects\": 1000,\n    \"agents\": 1000,\n    \"exhibitions\": 1000,\n    \"publications\": 1000,\n    \"terminology\": 1000\n  },\n  \"records\": 5000,\n  \"bytes\": 452542,\n  \"seconds\": 0.014\n}\n"
+        },
+        "output_bytes": 16813390
+      },
+      {
+        "limit_per_family": 10000,
+        "routes": 62264,
+        "families": {
+          "objects": 10000,
+          "agents": 10000,
+          "exhibitions": 2663,
+          "publications": 9586,
+          "terminology": 10000,
+          "images": 10000,
+          "iiif": 10000
+        },
+        "prepare": {
+          "seconds": 48.487,
+          "rc": 0,
+          "peak_rss_mb": 348.2,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"seconds\": 48.361,\n  \"routes\": 62264,\n  \"families\": {\n    \"objects\": 10000,\n    \"agents\": 10000,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 10000,\n    \"images\": 10000,\n    \"iiif\": 10000\n  },\n  \"content_files\": 62264,\n  \"search_source_bytes\": 3626585\n}\n"
+        },
+        "nift_build_all": {
+          "seconds": 25.913,
+          "rc": 0,
+          "peak_rss_mb": 101.7,
+          "stderr_tail": "",
+          "stdout_tail": "\ud83d\udce6 62264 files built successfully\ntime taken: 25.901827 seconds\n"
+        },
+        "search_index": {
+          "seconds": 0.157,
+          "rc": 0,
+          "peak_rss_mb": 23.1,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"families\": {\n    \"objects\": 10000,\n    \"agents\": 10000,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 10000\n  },\n  \"records\": 42249,\n  \"bytes\": 3626590,\n  \"seconds\": 0.118\n}\n"
+        },
+        "output_bytes": 151494211
+      },
+      {
+        "limit_per_family": 50000,
+        "routes": 223918,
+        "families": {
+          "objects": 50000,
+          "agents": 42308,
+          "exhibitions": 2663,
+          "publications": 9586,
+          "terminology": 50000,
+          "images": 50000,
+          "iiif": 19346
+        },
+        "prepare": {
+          "seconds": 159.594,
+          "rc": 0,
+          "peak_rss_mb": 547.2,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"seconds\": 159.332,\n  \"routes\": 223918,\n  \"families\": {\n    \"objects\": 50000,\n    \"agents\": 42308,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 50000,\n    \"images\": 50000,\n    \"iiif\": 19346\n  },\n  \"content_files\": 223918,\n  \"search_source_bytes\": 12434487\n}\n"
+        },
+        "nift_build_all": {
+          "seconds": 105.23,
+          "rc": 0,
+          "peak_rss_mb": 341.3,
+          "stderr_tail": "",
+          "stdout_tail": "\ud83d\udce6 223918 files built successfully\ntime taken: 105.204568 seconds\n"
+        },
+        "search_index": {
+          "seconds": 0.509,
+          "rc": 0,
+          "peak_rss_mb": 48.1,
+          "stderr_tail": "",
+          "stdout_tail": "{\n  \"families\": {\n    \"objects\": 50000,\n    \"agents\": 42308,\n    \"exhibitions\": 2663,\n    \"publications\": 9586,\n    \"terminology\": 50000\n  },\n  \"records\": 154557,\n  \"bytes\": 12434492,\n  \"seconds\": 0.433\n}\n"
+        },
+        "output_bytes": 540466719
+      }
+    ]
+  },
+  "machine": {
+    "nproc": 4,
+    "cpu": "AMD EPYC 7713 64-Core Processor\npc-q35-10.1  CPU @ 2.0GHz"
+  }
+}

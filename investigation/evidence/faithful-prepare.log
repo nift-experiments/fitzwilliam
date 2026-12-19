@@ -1,0 +1,16 @@
+{
+  "seconds": 451.464,
+  "routes": 684443,
+  "families": {
+    "objects": 267125,
+    "agents": 42308,
+    "exhibitions": 2663,
+    "publications": 9586,
+    "terminology": 128922,
+    "images": 214478,
+    "iiif": 19346
+  },
+  "content_files": 684443,
+  "search_source_bytes": 62254474
+}
+PREPARE_ELAPSED 452.05 MAXRSS_KB 928368

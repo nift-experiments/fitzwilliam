@@ -1,0 +1,11 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-places">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <header class="page-header"><p class="eyebrow">Controlled vocabularies</p><h1>Places</h1><p class="lede">The public dataset contains place authority records. In this first migration scope they are documented here rather than published as individual pages; object records remain the primary route surface.</p></header>
+  <section class="panel"><h2>Scope note</h2><p>Raw place records: 3,389. They are preserved in the pinned upstream dataset and not silently merged into terminology. Publishing individual place routes is a possible extension; this faithful migration prioritises the route families exposed by the upstream collection application.</p></section>
+</main>
+@content
+@input('templates/partials/footer.html')
+</body>
+</html>

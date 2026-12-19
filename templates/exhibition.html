@@ -1,0 +1,16 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-exhibition">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/id/exhibition/">Exhibitions</a><span aria-hidden="true">/</span><span aria-current="page">$[html_escape(d.id)]</span></nav>
+  <article class="record">
+    <header class="record-header"><p class="eyebrow">Exhibition record</p><h1>$[html_escape(d.title)]</h1></header>
+    <section class="panel"><h2>About this exhibition</h2>@if(d.description.size() > 0){@for(para : d.description){<p>$[html_escape(para)]</p>}} else {<p class="muted">No public description is present in this dataset record.</p>}</section>
+    <aside class="panel facts"><h2>Exhibition details</h2><dl><dt>Identifier</dt><dd>$[html_escape(d.id)]</dd><dt>Venues</dt><dd>@if(d.venues.size() > 0){@for(v : d.venues){@if(v.name){$[html_escape(v.name)]}@if(v.dates.size() > 0){ ($[html_escape(v.dates.join(", "))])}@if(!loop.last){; }}} else {Not recorded}</dd><dt>Source record</dt><dd><a href="$[attr_escape(d.source_uri)]" rel="nofollow noreferrer">$[html_escape(d.source_uri)]</a></dd></dl></aside>
+    <section class="panel licence"><h2>Data rights</h2><p>$[html_escape(d.license)]</p><p>$[html_escape(d.notice)]</p></section>
+  </article>
+</main>
+@content
+@input('templates/partials/footer.html')
+</body>
+</html>

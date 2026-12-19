@@ -1,0 +1,20 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="page-search">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <header class="page-header"><p class="eyebrow">Search</p><h1>Search the collection</h1><p class="lede">Search $[d.count_objects] object records by title, accession number or department. No server-side search service is used: the browser loads a static index and filters locally.</p></header>
+  <form id="search-form" class="search-form" role="search" action="/search" method="get">
+    <label for="q">Search objects</label>
+    <div class="search-row"><input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. portrait, 1917, paintings…"><button type="submit">Search</button></div>
+  </form>
+  <div id="search-status" class="status" role="status" aria-live="polite">Loading search index…</div>
+  <div id="results" class="result-list"></div>
+  <nav id="pagination" class="pagination" aria-label="Search result pages"></nav>
+  <noscript><p class="notice-panel">JavaScript is required for client-side search and pagination in this static experiment. You can also browse the <a href="/id/departments">department index</a>.</p></noscript>
+  <section class="panel"><h2>Searching other record types</h2><p>Use the <a href="/id/agent/">agents</a>, <a href="/id/exhibition/">exhibitions</a>, <a href="/id/publication/">publications</a> and <a href="/id/terminology/">terminology</a> indexes for paginated browsing.</p></section>
+</main>
+@content
+@input('templates/partials/footer.html')
+<script src="@path('public/assets/fitz-search.js')"></script>
+</body>
+</html>
