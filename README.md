@@ -25,7 +25,7 @@ This repository started as the correctness-certified v4.16 baseline (preserved i
 | Delete individual route (complete pipeline) | — | **9.07 s faithful** | ~300 s |
 | Warm no-op peak RSS | — | **272 / 270 MiB** | — |
 | Derived metadata (`page-cache.bin` + `tracked-cache.bin`) | — | **139 MiB** (105 + 34) | — |
-| Full verification | 63.8 / 55.3 s | previous verified 0 errors | 0 errors |
+| Full verification | 63.8 / 55.3 s | 67.7 / 66.6 s (0 errors) | 0 errors |
 | Browser check | — | 22 page checks each; 0 errors; 0 remote requests | 0 errors |
 
 Values are faithful / agent. Full target assessment: preparation initial target (<120 s) met; full build initial (<150 s) and complete pipeline (<300 s) targets not met (remaining cost is per-page template parsing/rendering on four cores); steady warm no-op initial target (<10 s) met, stretch (<5 s) not met; single-record/add/delete complete-pipeline initial target (<15 s) met, stretch (<5 s) not met. See `investigation/optimisation-results.json` and `investigation/evidence/optimisation/` for raw logs and before/after details.
