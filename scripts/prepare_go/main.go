@@ -1547,6 +1547,91 @@ func buildChangedContext(mode, fam, rawPath, rid string) (map[string]any, any, s
 	}
 	return ctx, srch, clean(ctx["t"]), fmt.Sprint(ctx["u"]), "templates/page.html", nil
 }
+
+// splitRawTrackedEntries returns the raw JSON object slices inside the
+// top-level "tracked" array without copying them (the registry is tens of MB).
+func splitRawTrackedEntries(doc []byte) [][]byte {
+	i := bytes.Index(doc, []byte("\"tracked\""))
+	if i < 0 {
+		return nil
+	}
+	i += len("\"tracked\"")
+	for i < len(doc) && (doc[i] == ' ' || doc[i] == '\t' || doc[i] == '\n' || doc[i] == '\r') {
+		i++
+	}
+	if i >= len(doc) || doc[i] != ':' {
+		return nil
+	}
+	i++
+	for i < len(doc) && (doc[i] == ' ' || doc[i] == '\t' || doc[i] == '\n' || doc[i] == '\r') {
+		i++
+	}
+	if i >= len(doc) || doc[i] != '[' {
+		return nil
+	}
+	i++
+	var entries [][]byte
+	for {
+		for i < len(doc) && (doc[i] == ' ' || doc[i] == '\t' || doc[i] == '\n' || doc[i] == '\r') {
+			i++
+		}
+		if i >= len(doc) {
+			return nil
+		}
+		if doc[i] == ']' {
+			return entries
+		}
+		if doc[i] != '{' {
+			return nil
+		}
+		start := i
+		depth := 0
+		inString := false
+		escaped := false
+		for ; i < len(doc); i++ {
+			c := doc[i]
+			if inString {
+				if escaped {
+					escaped = false
+				} else if c == '\\' {
+					escaped = true
+				} else if c == '"' {
+					inString = false
+				}
+				continue
+			}
+			if c == '"' {
+				inString = true
+				continue
+			}
+			if c == '{' {
+				depth++
+			} else if c == '}' {
+				depth--
+				if depth == 0 {
+					i++
+					break
+				}
+			}
+		}
+		if depth != 0 {
+			return nil
+		}
+		entries = append(entries, doc[start:i])
+		for i < len(doc) && (doc[i] == ' ' || doc[i] == '\t' || doc[i] == '\n' || doc[i] == '\r') {
+			i++
+		}
+		if i < len(doc) && doc[i] == ',' {
+			i++
+			continue
+		}
+		if i < len(doc) && doc[i] == ']' {
+			return entries
+		}
+		return nil
+	}
+}
+
 func runIncremental(root, mode string, changed []string, workers int, force bool) {
 	t0 := time.Now()
 	gen := filepath.Join(root, "generated")
@@ -1655,12 +1740,8 @@ func runIncremental(root, mode string, changed []string, workers int, force bool
 		// hundreds of thousands of unchanged records.
 		trackedPath := filepath.Join(root, ".nift", "tracked.json")
 		trackedRaw, _ := os.ReadFile(trackedPath)
-		type rawTrackedDoc struct {
-			Tracked []json.RawMessage `json:"tracked"`
-		}
-		var rawDoc rawTrackedDoc
-		_ = json.Unmarshal(trackedRaw, &rawDoc)
-		entryName := func(raw json.RawMessage) string {
+		rawEntries := splitRawTrackedEntries(trackedRaw)
+		entryName := func(raw []byte) string {
 			key := []byte("\"name\":")
 			i := bytes.Index(raw, key)
 			if i < 0 {
@@ -1690,32 +1771,34 @@ func runIncremental(root, mode string, changed []string, workers int, force bool
 			}
 			return string(raw[start:i])
 		}
-		var keptRaw []json.RawMessage
-		for _, raw := range rawDoc.Tracked {
-			n := entryName(raw)
-			drop := false
-			for _, a := range actions {
-				if a.deleting && a.name == n {
-					drop = true
-					break
-				}
-			}
-			if !drop {
-				keptRaw = append(keptRaw, raw)
-			}
-		}
+		deleteNames := make(map[string]bool, len(actions))
 		for _, a := range actions {
-			if a.adding {
-				keptRaw = append(keptRaw, json.RawMessage(encodeJSON(map[string]any{"name": a.name, "title": a.title, "template": a.tpl})))
+			if a.deleting {
+				deleteNames[a.name] = true
 			}
 		}
 		var tb bytes.Buffer
+		tb.Grow(len(trackedRaw) + 256)
 		tb.WriteString("{\"tracked\":[")
-		for i, raw := range keptRaw {
-			if i > 0 {
+		wrote := false
+		for _, raw := range rawEntries {
+			if deleteNames[entryName(raw)] {
+				continue
+			}
+			if wrote {
 				tb.WriteByte(',')
 			}
+			wrote = true
 			tb.Write(raw)
+		}
+		for _, a := range actions {
+			if a.adding {
+				if wrote {
+					tb.WriteByte(',')
+				}
+				wrote = true
+				tb.Write(encodeJSON(map[string]any{"name": a.name, "title": a.title, "template": a.tpl}))
+			}
 		}
 		tb.WriteString("]}\n")
 		_ = os.WriteFile(trackedPath+".tmp", tb.Bytes(), 0644)
