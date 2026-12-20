@@ -1,4 +1,25 @@
-# Benchmarks — baseline and optimisation campaign
+# Benchmarks — baseline and optimisation campaigns
+
+## v4.17.0 official release campaign (2026-12-20)
+
+Host: Linode g6-dedicated-4, 4 dedicated vCPU / 8 GiB, AMD EPYC 7713 (`114250335`). Official Linux binary SHA-256 `063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319` (archive `0b32879d364e063db5f387a818258b45903cd39b0c240245740eee7bb15ecc5d`), release `v4.17.0` commit `876002025adbd8357ebd438334e7baefe6485a13`.
+
+| Operation | Faithful | Agent-oriented |
+| --- | ---: | ---: |
+| Preparation (Go full) | 96.90 s (internal 90.285 s) | 106.06 s (internal 105.131 s) |
+| Nift full build (`build --all`) | 245.26 s | 271.08 s |
+| Search index | 2.87 s | 1.92 s |
+| Complete pipeline (excl. validation) | 345.03 s | 379.06 s |
+| Warm no-op (3-run median) | 2.98 s (2.94–2.98) | 2.98 s steady (2.95–2.98; first post-full 6.96 s) |
+| Warm no-op peak RSS | 272 MiB | 270 MiB |
+| Single-record edit complete (with targeted verify) | 7.93 s (prep .544, Nift 4.923, search 1.799, verify .596) | — |
+| Add route complete (skip verify) | 10.62 s (prep 1.983, Nift 6.615, search 1.951) | — |
+| Delete route complete (skip verify) | 9.07 s (prep 1.783, Nift 5.573, search 1.644) | — |
+| Derived metadata (`page-cache.bin` + `tracked-cache.bin`) | 139 MiB (105 + 34) | 139 MiB |
+| Artic 166,512 full build (same host) | 199.31 s vs v4.16 195.19 s | 154.12 s vs v4.16 149.58 s |
+| Artic warm no-op (same host) | 27.95 s vs v4.16 54.61 s | 27.07 s vs v4.16 51.01 s |
+
+The Artic host is metadata-latency sensitive (many unique output/content directories): full build differences are within host variance, while no-op is roughly 2× faster than v4.16.0. Target assessment: derived metadata <150 MiB stretch met; no-op/edit memory <350 MiB stretch met; warm no-op <4 s initial met; <2 s no-op stretch, <6 s edit/add/delete, <150 s full and <250 s pipeline not met. See `evidence/optimisation-v417/` and `evidence/optimisation-v417/official/`.
 
 All same-host measurements on Linode **g6-dedicated-4** (4 dedicated vCPU / 8 GiB, us-east, Ubuntu 24.04.5). Historical published evidence is in `evidence/baseline-v416/`; this campaign's raw logs/JSON are in `evidence/optimisation/`; machine-readable summary is `../optimisation-results.json`.
 

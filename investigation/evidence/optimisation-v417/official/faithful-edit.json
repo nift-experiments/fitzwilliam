@@ -1,0 +1,9 @@
+{
+  "seconds": 7.932,
+  "stages": {
+    "prepare": 0.544,
+    "nift_build": 4.923,
+    "search_index": 1.799,
+    "verify_incremental": 0.596
+  }
+}

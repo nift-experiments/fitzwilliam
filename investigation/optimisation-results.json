@@ -5,8 +5,9 @@
   "nift_candidate": {
     "branch": "perf/fitzwilliam-v417",
     "commit": "4efd560f",
-    "released": false,
-    "note": "Focused contracts pass; full v4.17 cross-platform/sanitizer/release certification not completed. Migration configs require this candidate binary."
+    "released": true,
+    "note": "Focused contracts pass; full v4.17 cross-platform/sanitizer/release certification not completed. Migration configs require this candidate binary.",
+    "superseded_by": "v4.17.0 official release"
   },
   "published_baseline_prior_campaign": {
     "prepare_s": {
@@ -211,5 +212,122 @@
     "Full rendering remains CPU-bound in template parsing/rendering at ~4 cores; 16 worker threads improved full build but did not reach <150 s.",
     "Artic fresh v4.16 baseline on same host was ~58 s warm no-op vs Fitzwilliam ~67 s; the earlier 3.5 s Chicago figure was not reproduced and appears host/cache-dependent.",
     "Nift candidate changes are focused-contract verified only; full release certification was not performed, so no v4.17 release was cut."
-  ]
+  ],
+  "v417_official_release": {
+    "version": "4.17.0",
+    "tag": "v4.17.0",
+    "release_commit": "876002025adbd8357ebd438334e7baefe6485a13",
+    "release_url": "https://github.com/nift-dev/nift/releases/tag/v4.17.0",
+    "linux_binary_sha256": "063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319",
+    "linux_archive_sha256": "0b32879d364e063db5f387a818258b45903cd39b0c240245740eee7bb15ecc5d",
+    "host": "g6-dedicated-4 4 dedicated vCPU / 8 GiB (Linode 114250335, AMD EPYC 7713)",
+    "prepare_wall_s": {
+      "faithful": 96.9,
+      "agent": 106.06
+    },
+    "prepare_internal_s": {
+      "faithful": 90.285,
+      "agent": 105.131
+    },
+    "nift_full_s": {
+      "faithful": 245.262,
+      "agent": 271.083
+    },
+    "search_index_s": {
+      "faithful": 2.87,
+      "agent": 1.92
+    },
+    "complete_pipeline_excl_validation_s": {
+      "faithful": 345.03,
+      "agent": 379.06
+    },
+    "warm_noop_s": {
+      "faithful_range": [
+        2.94,
+        2.98
+      ],
+      "faithful_median": 2.98,
+      "agent_steady_range": [
+        2.95,
+        2.98
+      ],
+      "agent_median": 2.98,
+      "agent_first_post_full": 6.96
+    },
+    "warm_noop_peak_rss_mib": {
+      "faithful": 272.0,
+      "agent": 270.0
+    },
+    "edit_complete_s": {
+      "faithful": 7.932,
+      "stages": {
+        "prepare": 0.544,
+        "nift_build": 4.923,
+        "search_index": 1.799,
+        "verify_incremental": 0.596
+      }
+    },
+    "edit_peak_rss_mib": {
+      "faithful": 329.0
+    },
+    "add_complete_s": {
+      "faithful": 10.62,
+      "stages": {
+        "prepare": 1.983,
+        "nift_build": 6.615,
+        "search_index": 1.951
+      }
+    },
+    "delete_complete_s": {
+      "faithful": 9.067,
+      "stages": {
+        "prepare": 1.783,
+        "nift_build": 5.573,
+        "search_index": 1.644
+      }
+    },
+    "derived_metadata_mib": {
+      "page_cache": 105,
+      "tracked_cache": 34,
+      "total": 139
+    },
+    "artic_same_host_v416": {
+      "full_s": {
+        "faithful": 195.19,
+        "agent": 149.58
+      },
+      "warm_noop_s": {
+        "faithful": 54.61,
+        "agent": 51.01
+      }
+    },
+    "artic_official_v417": {
+      "full_s": {
+        "faithful": 199.31,
+        "agent": 154.12
+      },
+      "warm_noop_s": {
+        "faithful_median": 27.95,
+        "agent_median": 27.07
+      },
+      "note": "Metadata-latency sensitive host; no-op ~2x faster; full within host variance."
+    },
+    "certification": {
+      "linux_regression_aggregate": "27/27 passed",
+      "release_rehearsal_run": 50568606871,
+      "release_run": 50572414339,
+      "warnings": "GCC+Clang pass",
+      "asan_ubsan": "v417 cache hardening and sidecar smoke pass"
+    },
+    "targets": {
+      "memory_stretch_350MiB": "met",
+      "derived_metadata_stretch_150MiB": "met",
+      "noop_initial_4s": "met",
+      "noop_stretch_2s": "not met",
+      "edit_initial_6s": "not met (7.9s faithful complete)",
+      "add_delete_initial_6s": "not met (~9-11s)",
+      "full_initial_150s": "not met",
+      "pipeline_initial_250s": "not met"
+    }
+  }
 }
