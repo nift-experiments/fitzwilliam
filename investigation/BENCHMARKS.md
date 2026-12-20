@@ -1,5 +1,19 @@
 # Benchmarks — baseline and optimisation campaigns
 
+## v4.18.0 official follow-up (fresh g6-standard-4 Ubuntu 26.04 host)
+
+Official Nift **v4.18.0** Linux binary SHA-256 `6e4b9421eda337f204544ba4cea11d361a80fed7645b82f4543cd6141855b9af` (archive `31be19c7abc02c75f756405999b91a3b3e3df85fac0832fe08d779f91e860ad`). The v4.18 release follows the Artic reconciliation: it parallelises sidecar-cache validation on directory-heavy projects and refreshes only mismatched directory snapshots after atomic edits.
+
+| Metric (684,443 pages) | Faithful | Agent-oriented |
+| --- | ---: | ---: |
+| Full build, fresh host | 143.6 s | 152.3 s |
+| Full build range across host/writeback states | 87.7–169.6 s | 86.0–152.3 s |
+| Steady warm no-op | 1.91 s | 1.96 s |
+| Immediate post-full no-op | 7.08 s | 5.32 s |
+| Warm no-op peak RSS | 272 MiB | 270 MiB |
+| Derived caches | 139 MiB (105 + 34) | 139 MiB |
+
+The v4.17.0 numbers above remain the controlled optimisation cohort; the v4.18 fresh-host favours steady incremental time and demonstrates that full-build wall time is sensitive to host/writeback state even with stable CPU times. Raw logs: `evidence/v418/`. The Artic historical discrepancy and directory-topology investigation are documented in the Nift report `docs/performance/artic-reconciliation-v4.18.0.md`; full build <100/<80 s and edit RSS <150 MiB targets remain open.
 ## v4.17.0 official release campaign (2026-12-20)
 
 Host: Linode g6-dedicated-4, 4 dedicated vCPU / 8 GiB, AMD EPYC 7713 (`114250335`). Official Linux binary SHA-256 `063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319` (archive `0b32879d364e063db5f387a818258b45903cd39b0c240245740eee7bb15ecc5d`), release `v4.17.0` commit `876002025adbd8357ebd438334e7baefe6485a13`.

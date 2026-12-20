@@ -1,0 +1,392 @@
+{
+  "nift": "/root/bin/nift-new",
+  "sizes": [
+    500000,
+    1000000
+  ],
+  "topologies": [
+    "flat",
+    "fitz_like",
+    "artic_like"
+  ],
+  "results": [
+    {
+      "topology": "flat",
+      "pages": 500000,
+      "threshold": 10,
+      "full": {
+        "wall_s": 101.5751,
+        "nift_internal_s": 101.526,
+        "user_s": 72.54,
+        "sys_s": 186.09,
+        "peak_rss_mib": 509.73,
+        "stdout_tail": "\ud83d\udce6 500000 files built successfully\ntime taken: 101.526002 seconds\n"
+      },
+      "dirs": {
+        "content": 1,
+        "public": 1,
+        "metadata": 1
+      },
+      "immediate_post_full_noop": {
+        "wall_s": 1.8419,
+        "nift_internal_s": 1.8337,
+        "user_s": 2.69,
+        "sys_s": 3.69,
+        "peak_rss_mib": 142.69,
+        "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 1.833736 seconds\n"
+      },
+      "warm_noop": {
+        "samples": [
+          {
+            "wall_s": 1.8757,
+            "nift_internal_s": 1.8676,
+            "user_s": 2.62,
+            "sys_s": 3.64,
+            "peak_rss_mib": 142.57,
+            "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 1.867595 seconds\n"
+          },
+          {
+            "wall_s": 1.7817,
+            "nift_internal_s": 1.7734,
+            "user_s": 2.67,
+            "sys_s": 3.57,
+            "peak_rss_mib": 142.57,
+            "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 1.773376 seconds\n"
+          }
+        ],
+        "median_wall_s": 1.8287,
+        "min_wall_s": 1.7817,
+        "max_wall_s": 1.8757,
+        "median_peak_rss_mib": 142.57
+      },
+      "status": {
+        "median_wall_s": 1.7506,
+        "min_wall_s": 1.7439,
+        "max_wall_s": 1.7573
+      },
+      "single_edit": {
+        "wall_s": 2.3356,
+        "nift_internal_s": 2.3232,
+        "user_s": 2.76,
+        "sys_s": 3.89,
+        "peak_rss_mib": 179.2,
+        "stdout_tail": "built p0\n    \u21b3 dependency changed: content/p0.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 2.323154 seconds\n"
+      }
+    },
+    {
+      "topology": "flat",
+      "pages": 1000000,
+      "threshold": 10,
+      "full": {
+        "wall_s": 202.6237,
+        "nift_internal_s": 202.5467,
+        "user_s": 146.01,
+        "sys_s": 362.15,
+        "peak_rss_mib": 997.29,
+        "stdout_tail": "\ud83d\udce6 1000000 files built successfully\ntime taken: 202.546679 seconds\n"
+      },
+      "dirs": {
+        "content": 1,
+        "public": 1,
+        "metadata": 1
+      },
+      "immediate_post_full_noop": {
+        "wall_s": 9.6401,
+        "nift_internal_s": 9.6089,
+        "user_s": 5.8,
+        "sys_s": 24.28,
+        "peak_rss_mib": 277.32,
+        "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 9.608851 seconds\n"
+      },
+      "warm_noop": {
+        "samples": [
+          {
+            "wall_s": 3.6152,
+            "nift_internal_s": 3.6037,
+            "user_s": 5.36,
+            "sys_s": 7.4,
+            "peak_rss_mib": 277.55,
+            "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 3.603652 seconds\n"
+          },
+          {
+            "wall_s": 3.6068,
+            "nift_internal_s": 3.5954,
+            "user_s": 5.41,
+            "sys_s": 7.33,
+            "peak_rss_mib": 277.55,
+            "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 3.595429 seconds\n"
+          }
+        ],
+        "median_wall_s": 3.611,
+        "min_wall_s": 3.6068,
+        "max_wall_s": 3.6152,
+        "median_peak_rss_mib": 277.55
+      },
+      "status": {
+        "median_wall_s": 3.6296,
+        "min_wall_s": 3.5741,
+        "max_wall_s": 3.685
+      },
+      "single_edit": {
+        "wall_s": 5.3982,
+        "nift_internal_s": 5.3767,
+        "user_s": 5.76,
+        "sys_s": 8.28,
+        "peak_rss_mib": 348.68,
+        "stdout_tail": "built p0\n    \u21b3 dependency changed: content/p0.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 5.376682 seconds\n"
+      }
+    },
+    {
+      "topology": "fitz_like",
+      "pages": 500000,
+      "threshold": 10,
+      "full": {
+        "wall_s": 73.8949,
+        "nift_internal_s": 73.8457,
+        "user_s": 82.12,
+        "sys_s": 140.03,
+        "peak_rss_mib": 554.57,
+        "stdout_tail": "\ud83d\udce6 500000 files built successfully\ntime taken: 73.845699 seconds\n"
+      },
+      "dirs": {
+        "content": 8,
+        "public": 8,
+        "metadata": 9
+      },
+      "immediate_post_full_noop": {
+        "wall_s": 1.955,
+        "nift_internal_s": 1.9457,
+        "user_s": 2.87,
+        "sys_s": 3.88,
+        "peak_rss_mib": 161.35,
+        "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 1.945655 seconds\n"
+      },
+      "warm_noop": {
+        "samples": [
+          {
+            "wall_s": 2.1189,
+            "nift_internal_s": 2.1084,
+            "user_s": 2.74,
+            "sys_s": 4.09,
+            "peak_rss_mib": 161.1,
+            "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 2.108405 seconds\n"
+          },
+          {
+            "wall_s": 2.0135,
+            "nift_internal_s": 2.0041,
+            "user_s": 3.3,
+            "sys_s": 3.57,
+            "peak_rss_mib": 161.34,
+            "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 2.004054 seconds\n"
+          }
+        ],
+        "median_wall_s": 2.0662,
+        "min_wall_s": 2.0135,
+        "max_wall_s": 2.1189,
+        "median_peak_rss_mib": 161.22
+      },
+      "status": {
+        "median_wall_s": 1.944,
+        "min_wall_s": 1.9286,
+        "max_wall_s": 1.9594
+      },
+      "single_edit": {
+        "wall_s": 2.1697,
+        "nift_internal_s": 2.1559,
+        "user_s": 3.16,
+        "sys_s": 3.65,
+        "peak_rss_mib": 206.48,
+        "stdout_tail": "built id/object/0\n    \u21b3 dependency changed: content/id/object/0.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 2.155903 seconds\n"
+      }
+    },
+    {
+      "topology": "fitz_like",
+      "pages": 1000000,
+      "threshold": 10,
+      "full": {
+        "wall_s": 183.9325,
+        "nift_internal_s": 183.8578,
+        "user_s": 171.45,
+        "sys_s": 318.21,
+        "peak_rss_mib": 1108.58,
+        "stdout_tail": "\ud83d\udce6 1000000 files built successfully\ntime taken: 183.857771 seconds\n"
+      },
+      "dirs": {
+        "content": 8,
+        "public": 8,
+        "metadata": 9
+      },
+      "immediate_post_full_noop": {
+        "wall_s": 9.5153,
+        "nift_internal_s": 9.5037,
+        "user_s": 6.43,
+        "sys_s": 24.08,
+        "peak_rss_mib": 315.16,
+        "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 9.503675 seconds\n"
+      },
+      "warm_noop": {
+        "samples": [
+          {
+            "wall_s": 3.9076,
+            "nift_internal_s": 3.8979,
+            "user_s": 5.98,
+            "sys_s": 7.46,
+            "peak_rss_mib": 315.36,
+            "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 3.897921 seconds\n"
+          },
+          {
+            "wall_s": 3.8995,
+            "nift_internal_s": 3.8899,
+            "user_s": 6.02,
+            "sys_s": 7.55,
+            "peak_rss_mib": 315.24,
+            "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 3.889937 seconds\n"
+          }
+        ],
+        "median_wall_s": 3.9036,
+        "min_wall_s": 3.8995,
+        "max_wall_s": 3.9076,
+        "median_peak_rss_mib": 315.3
+      },
+      "status": {
+        "median_wall_s": 3.9471,
+        "min_wall_s": 3.9017,
+        "max_wall_s": 3.9925
+      },
+      "single_edit": {
+        "wall_s": 4.6917,
+        "nift_internal_s": 4.6701,
+        "user_s": 6.46,
+        "sys_s": 7.81,
+        "peak_rss_mib": 380.57,
+        "stdout_tail": "built id/object/0\n    \u21b3 dependency changed: content/id/object/0.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 4.670112 seconds\n"
+      }
+    },
+    {
+      "topology": "artic_like",
+      "pages": 500000,
+      "threshold": 10,
+      "full": {
+        "wall_s": 174.724,
+        "nift_internal_s": 174.1833,
+        "user_s": 111.16,
+        "sys_s": 274.71,
+        "peak_rss_mib": 789.02,
+        "stdout_tail": "\ud83d\udce6 500000 files built successfully\ntime taken: 174.183259 seconds\n"
+      },
+      "dirs": {
+        "content": 500000,
+        "public": 500000,
+        "metadata": 500001
+      },
+      "immediate_post_full_noop": {
+        "wall_s": 47.3217,
+        "nift_internal_s": 47.2821,
+        "user_s": 8.23,
+        "sys_s": 65.17,
+        "peak_rss_mib": 325.27,
+        "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 47.282084 seconds\n"
+      },
+      "warm_noop": {
+        "samples": [
+          {
+            "wall_s": 53.3936,
+            "nift_internal_s": 53.3676,
+            "user_s": 8.66,
+            "sys_s": 67.17,
+            "peak_rss_mib": 325.39,
+            "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 53.367586 seconds\n"
+          },
+          {
+            "wall_s": 50.2339,
+            "nift_internal_s": 50.2063,
+            "user_s": 8.1,
+            "sys_s": 65.04,
+            "peak_rss_mib": 325.26,
+            "stdout_tail": "\u2713 500000 tracked files are up to date\ntime taken: 50.206327 seconds\n"
+          }
+        ],
+        "median_wall_s": 51.8137,
+        "min_wall_s": 50.2339,
+        "max_wall_s": 53.3936,
+        "median_peak_rss_mib": 325.32
+      },
+      "status": {
+        "median_wall_s": 45.6372,
+        "min_wall_s": 44.5205,
+        "max_wall_s": 46.754
+      },
+      "single_edit": {
+        "wall_s": 52.6521,
+        "nift_internal_s": 52.612,
+        "user_s": 8.75,
+        "sys_s": 66.04,
+        "peak_rss_mib": 358.05,
+        "stdout_tail": "built artworks/0/page-0\n    \u21b3 dependency changed: content/artworks/0/page-0.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 52.611984 seconds\n"
+      }
+    },
+    {
+      "topology": "artic_like",
+      "pages": 1000000,
+      "threshold": 10,
+      "full": {
+        "wall_s": 403.463,
+        "nift_internal_s": 402.3817,
+        "user_s": 229.76,
+        "sys_s": 580.01,
+        "peak_rss_mib": 1567.75,
+        "stdout_tail": "\ud83d\udce6 1000000 files built successfully\ntime taken: 402.381697 seconds\n"
+      },
+      "dirs": {
+        "content": 1000000,
+        "public": 1000000,
+        "metadata": 1000001
+      },
+      "immediate_post_full_noop": {
+        "wall_s": 111.8093,
+        "nift_internal_s": 111.745,
+        "user_s": 16.37,
+        "sys_s": 143.54,
+        "peak_rss_mib": 646.58,
+        "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 111.744984 seconds\n"
+      },
+      "warm_noop": {
+        "samples": [
+          {
+            "wall_s": 104.8237,
+            "nift_internal_s": 104.7796,
+            "user_s": 16.38,
+            "sys_s": 138.27,
+            "peak_rss_mib": 646.58,
+            "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 104.779559 seconds\n"
+          },
+          {
+            "wall_s": 108.0153,
+            "nift_internal_s": 107.9714,
+            "user_s": 16.55,
+            "sys_s": 139.56,
+            "peak_rss_mib": 646.45,
+            "stdout_tail": "\u2713 1000000 tracked files are up to date\ntime taken: 107.971434 seconds\n"
+          }
+        ],
+        "median_wall_s": 106.4195,
+        "min_wall_s": 104.8237,
+        "max_wall_s": 108.0153,
+        "median_peak_rss_mib": 646.52
+      },
+      "status": {
+        "median_wall_s": 105.5985,
+        "min_wall_s": 105.5894,
+        "max_wall_s": 105.6076
+      },
+      "single_edit": {
+        "wall_s": 103.231,
+        "nift_internal_s": 103.1717,
+        "user_s": 17.39,
+        "sys_s": 136.12,
+        "peak_rss_mib": 684.97,
+        "stdout_tail": "built artworks/0/page-0\n    \u21b3 dependency changed: content/artworks/0/page-0.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 103.171679 seconds\n"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Independent, unofficial Nift Labs migration experiment. Not affiliated with or endorsed by the Fitzwilliam Museum. Public metadata only; no image binaries are redistributed and no remote images are requested.
 
-This repository started as the correctness-certified v4.16 baseline (preserved in `investigation/evidence/baseline-v416/`) and now contains the performance-optimised implementation. The historical baseline used the published **Nift v4.16.0** executable; this version uses the official **Nift v4.17.0** release (`v4.17.0`, Linux binary SHA-256 `063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319`). Nift changes are documented in `docs/performance/fitzwilliam-v417-candidate.md` and `docs/evidence/release-4.17.0/` in the Nift repository.
+This repository started as the correctness-certified v4.16 baseline (preserved in `investigation/evidence/baseline-v416/`) and now contains the performance-optimised implementation. The historical baseline used the published **Nift v4.16.0** executable; this version uses the official **Nift v4.18.0** release (`v4.18.0`, Linux binary SHA-256 `6e4b9421eda337f204544ba4cea11d361a80fed7645b82f4543cd6141855b9af`, archive `31be19c7abc02c75f756405999b91a3b93e3df85fac0832fe08d779f91e860ad`). Nift changes are documented in `docs/performance/fitzwilliam-v417-candidate.md` and `docs/evidence/release-4.17.0/` in the Nift repository.
 
 ## Architecture
 
